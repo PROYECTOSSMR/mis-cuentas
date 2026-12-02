@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function admin() {
+      return request.auth != null && request.auth.uid == 'RzmhYB8ndpbslZ982ufSluTlxNG3';
+    }
+    function dueno(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function activo(uid) {
+      return get(/databases/$(database)/documents/usuarios/$(uid)).data.estado == 'activo';
+    }
+
+    // Ficha del usuario (nombre y estado: pendiente / activo / bloqueado)
+    match /usuarios/{uid} {
+      allow read: if dueno(uid) || admin();
+      allow list: if admin();
+      allow create: if dueno(uid) && request.resource.data.estado == 'pendiente';
+      allow update: if admin();
+
+      // Datos de cada usuario: meta/cuentas, movs, deudas, imgs
+      match /{sub=**} {
+        allow read, write: if (dueno(uid) && (admin() || activo(uid)));
+      }
+    }
+  }
+}
