@@ -1,5 +1,5 @@
 // Mis Cuentas - service worker. Siempre intenta traer la version nueva; usa la copia guardada solo sin internet.
-const CACHE = 'mis-cuentas-v1';
+const CACHE = 'mis-cuentas-v2';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-192.png'])).catch(() => {}));
