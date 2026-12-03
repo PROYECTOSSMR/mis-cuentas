@@ -38,7 +38,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 select option{background:#0b1220}
 label{display:block;font-size:11.5px;color:var(--mut);margin:0 0 5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 textarea{min-height:70px;resize:vertical}
-.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.gold{color:var(--acc)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.gold{color:var(--acc)}.int{color:#fcd34d}.stat b.int{text-shadow:0 0 22px rgba(251,191,36,.35)}
+.modal .stat{padding:12px 13px}.modal .stat b{font-size:19px;white-space:nowrap;word-break:normal}.modal .stat small:first-child{white-space:nowrap}
 /* marca */
 .logo{display:inline-flex;align-items:center;gap:10px}
 .logo svg{width:34px;height:34px;filter:drop-shadow(0 4px 14px rgba(34,211,238,.45))}
@@ -88,6 +89,7 @@ header h1{font-size:21px;font-weight:700}
 .seg button:hover{color:var(--tx)}
 .seg button.on.buy{background:rgba(34,227,160,.12);border-color:rgba(34,227,160,.5);color:#34f5b5;box-shadow:0 0 22px -6px rgba(34,227,160,.55)}
 .seg button.on.sell{background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.5);color:#ff8fa3;box-shadow:0 0 22px -6px rgba(255,77,109,.55)}
+.seg button.on.int{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.5);color:#fcd34d;box-shadow:0 0 22px -6px rgba(251,191,36,.55)}
 .seg button.on.neu{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.5);color:#67e8f9;box-shadow:0 0 22px -6px rgba(34,211,238,.55)}
 .chk{display:flex!important;gap:8px;align-items:center;color:var(--tx)!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
 .chk input{width:auto;accent-color:var(--acc)}
@@ -346,6 +348,9 @@ function csv(rows){return '﻿'+rows.map(function(r){return r.map(function(v){v=
 // ====== deudas: cálculos ======
 function abonado(d){return suma((d.pagos||[]).filter(function(p){return p.t==='abono'}),function(p){return p.monto})}
 function cargos(d){return suma((d.pagos||[]).filter(function(p){return p.t==='cargo'}),function(p){return p.monto})}
+function intereses(d){return suma((d.pagos||[]).filter(function(p){return p.t==='interes'}),function(p){return p.monto})}
+function interesMes(d){var t=+d.tasa||0,s=saldo(d);if(!t||s<=0)return 0;var f=Math.pow(10,(V.l&&V.l.dec)||0);return Math.round(s*t/100*f)/f}
+var TIPOP={abono:'Abono a capital',interes:'Intereses',cargo:'Cargo'};
 function totalDeuda(d){return (+d.monto||0)+cargos(d)}
 function saldo(d){return Math.round((totalDeuda(d)-abonado(d))*100)/100}
 function estado(d){if(saldo(d)<=0)return 'pagada';if(d.vence&&d.vence<hoyStr())return 'vencida';return 'pendiente'}
@@ -627,17 +632,17 @@ function vDeudas(){
   var h='<div class="card" style="margin-bottom:14px"><div class="seg" style="margin-bottom:10px"><button type="button" data-l="cobrar" class="'+(dF.lado==='cobrar'?'on buy':'')+'">Me deben</button><button type="button" data-l="pagar" class="'+(dF.lado==='pagar'?'on sell':'')+'">Yo debo</button><button type="button" data-l="todas" class="'+(dF.lado==='todas'?'on neu':'')+'">Todas</button></div>'+
    '<div class="filters" style="margin:0"><input id="dQ" placeholder="Buscar persona o concepto" value="'+esc(dF.q)+'"><select id="dE"><option value="act"'+(dF.est==='act'?' selected':'')+'>Pendientes</option><option value="pag"'+(dF.est==='pag'?' selected':'')+'>Pagadas</option><option value="todas"'+(dF.est==='todas'?' selected':'')+'>Todas</option></select>'+
    '<button class="btn" data-nd="'+(dF.lado==='pagar'?'pagar':'cobrar')+'" style="flex:0 0 auto">+ Nueva deuda</button></div></div>';
-  var tot=suma(lista,totalDeuda),ab=suma(lista,abonado),sl=suma(lista,function(d){return Math.max(0,saldo(d))}),vn=lista.filter(function(d){return estado(d)==='vencida'});
-  h+='<div class="stats">'+st('Total de las deudas',fmt(tot),'',lista.length+' registro'+(lista.length===1?'':'s'))+st('Abonado',fmt(ab),'up',tot?Math.round(ab/tot*100)+'% pagado':'')+
+  var tot=suma(lista,totalDeuda),ab=suma(lista,abonado),sl=suma(lista,function(d){return Math.max(0,saldo(d))}),vn=lista.filter(function(d){return estado(d)==='vencida'}),itr=suma(lista,intereses);
+  h+='<div class="stats">'+st('Total de las deudas',fmt(tot),'',lista.length+' registro'+(lista.length===1?'':'s'))+st('Abonado a capital',fmt(ab),'up',tot?Math.round(ab/tot*100)+'% pagado':'')+st(dF.lado==='pagar'?'Intereses pagados':dF.lado==='cobrar'?'Intereses cobrados':'Intereses',fmt(itr),'int','no bajan la deuda')+
    st('Saldo pendiente',fmt(sl),dF.lado==='pagar'?'dn':dF.lado==='cobrar'?'up':'gold','lo que falta')+st('Vencidas',String(vn.length),vn.length?'dn':'up',vn.length?fmt(suma(vn,saldo)):'ninguna')+'</div>';
   h+='<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:8px">'+tit+'</h3>';
   if(!lista.length)h+='<div class="empty">No hay deudas para mostrar.'+(V.deudas.length?'':' Crea la primera con "+ Nueva deuda".')+'</div>';
-  else{h+='<div class="tw"><table><thead><tr><th>Persona</th>'+(dF.lado==='todas'?'<th>Tipo</th>':'')+'<th>Concepto</th><th>Fecha</th><th>Vence</th><th class="r">Debe</th><th class="r">Abonado</th><th class="r">Saldo</th><th>Avance</th><th>Estado</th><th></th></tr></thead><tbody>';
-    lista.forEach(function(d){var t=totalDeuda(d),a=abonado(d),s=saldo(d),e=estado(d),p=t>0?Math.min(100,a/t*100):0,c=d.lado==='cobrar';
+  else{h+='<div class="tw"><table><thead><tr><th>Persona</th>'+(dF.lado==='todas'?'<th>Tipo</th>':'')+'<th>Concepto</th><th>Fecha</th><th>Vence</th><th class="r">Debe</th><th class="r">Abono capital</th><th class="r">Intereses</th><th class="r">Saldo</th><th>Avance</th><th>Estado</th><th></th></tr></thead><tbody>';
+    lista.forEach(function(d){var t=totalDeuda(d),a=abonado(d),it=intereses(d),s=saldo(d),e=estado(d),p=t>0?Math.min(100,a/t*100):0,c=d.lado==='cobrar';
       h+='<tr class="row" data-dd="'+d.id+'"><td><b>'+esc(d.nombre)+'</b>'+((d.imgs||[]).length?' 📎':'')+'</td>'+(dF.lado==='todas'?'<td><span class="tag '+(c?'ing':'gas')+'">'+(c?'ME DEBE':'LE DEBO')+'</span></td>':'')+
-       '<td>'+esc(d.concepto||'-')+'</td><td>'+fFecha(d.fecha)+'</td><td class="'+(e==='vencida'?'dn':'')+'">'+fFecha(d.vence)+'</td><td class="r">'+fmt(t)+'</td><td class="r up">'+fmt(a)+'</td><td class="r"><b>'+fmt(s)+'</b></td>'+
+       '<td>'+esc(d.concepto||'-')+'</td><td>'+fFecha(d.fecha)+'</td><td class="'+(e==='vencida'?'dn':'')+'">'+fFecha(d.vence)+'</td><td class="r">'+fmt(t)+'</td><td class="r up">'+fmt(a)+'</td><td class="r int">'+(it?fmt(it):'-')+'</td><td class="r"><b>'+fmt(s)+'</b>'+(d.tasa?'<br><span class="mut" style="font-size:11px">'+String(d.tasa).replace('.',',')+'% mensual</span>':'')+'</td>'+
        '<td><div class="barra mini"><i style="width:'+p.toFixed(0)+'%"></i></div> <span class="mut" style="font-size:12px">'+p.toFixed(0)+'%</span></td><td><span class="tag '+e+'">'+EST[e]+'</span></td>'+
-       '<td>'+(s>0?'<button class="btn sm" data-ab="'+d.id+'">💵 Abonar</button>':'')+'</td></tr>'});
+       '<td>'+(s>0?'<button class="btn sm" data-ab="'+d.id+'">💵 Pagar</button>':'')+'</td></tr>'});
     h+='</tbody></table></div>'}
   h+='</div>';
   var per={};V.deudas.forEach(function(d){var s=saldo(d);if(s<=0)return;var k=d.nombre.trim().toLowerCase();var p=per[k]=per[k]||{n:d.nombre.trim(),me:0,yo:0,c:0};p.c++;if(d.lado==='cobrar')p.me+=s;else p.yo+=s});
@@ -663,6 +668,7 @@ function formDeuda(d,ladoIni){
    '<div><label>Valor que debe ('+esc(V.l.moneda)+')</label>'+mIn('nMon',d?d.monto:'')+'</div>'+
    '<div><label>Fecha</label><input type="date" id="nFec" value="'+(d?d.fecha:hoyStr())+'"></div>'+
    '<div><label>Fecha límite de pago (opcional)</label><input type="date" id="nVen" value="'+v('vence')+'"></div>'+
+   '<div><label>Interés mensual % (opcional)</label><input id="nTas" inputmode="decimal" maxlength="6" value="'+(d&&d.tasa?String(d.tasa).replace('.',','):'')+'" placeholder="Ej: 5"></div>'+
    upHTML()+
    '<div class="full"><label>Notas (acuerdos, cuotas, intereses…)</label><textarea id="nNot">'+v('notas')+'</textarea></div></div>'+
    '<div class="err" id="nErr"></div><div class="acc" style="margin-top:8px"><button class="btn" id="nOk">'+(d?'Guardar cambios':'Guardar deuda')+'</button><button class="btn sec" id="nNo">Cancelar</button></div>');
@@ -672,7 +678,8 @@ function formDeuda(d,ladoIni){
   $('nNo').onclick=function(){d?detalleDeuda(d.id):cerrarM()};
   $('nOk').onclick=function(){var n=$('nNom').value.trim(),mo=money('nMon'),f=$('nFec').value,E=$('nErr');E.textContent='';
     if(!n){E.textContent='Escribe el nombre';return}if(!mo||mo<=0){E.textContent='Escribe el valor de la deuda';return}if(!f){E.textContent='Falta la fecha';return}
-    var r=Object.assign({},d||{id:'d'+rid(),lid:ALL.activo,pagos:[],creado:Date.now()},{lado:lado,nombre:n,tel:$('nTel').value.trim(),concepto:$('nCon').value.trim(),monto:mo,fecha:f,vence:$('nVen').value,notas:$('nNot').value.trim(),imgs:pend.map(function(p){return p.id})});
+    var ts=$('nTas').value.trim().replace(',','.'),tasa=ts?parseFloat(ts):0;if(ts&&(isNaN(tasa)||tasa<0||tasa>100)){E.textContent='El interés debe ser un número entre 0 y 100';return}
+    var r=Object.assign({},d||{id:'d'+rid(),lid:ALL.activo,pagos:[],creado:Date.now()},{lado:lado,nombre:n,tel:$('nTel').value.trim(),concepto:$('nCon').value.trim(),monto:mo,fecha:f,vence:$('nVen').value,tasa:tasa||0,notas:$('nNot').value.trim(),imgs:pend.map(function(p){return p.id})});
     $('nOk').disabled=true;
     subirImgs().then(function(){return nubeSet('deudas',r)}).then(function(){
       var ix=ALL.deudas.indexOf(d);if(d&&ix>=0)ALL.deudas[ix]=r;else ALL.deudas.push(r);refiltrar();pend=[];pendDel=[];
@@ -681,18 +688,19 @@ function formDeuda(d,ladoIni){
 
 function detalleDeuda(id,enfocar){
   var d=ALL.deudas.filter(function(x){return x.id===id})[0];if(!d)return;
-  var c=d.lado==='cobrar',t=totalDeuda(d),a=abonado(d),s=saldo(d),e=estado(d),p=t>0?Math.min(100,a/t*100):0,wa=c&&s>0?waLink(d):null,pT='abono';
+  var c=d.lado==='cobrar',t=totalDeuda(d),a=abonado(d),ins=intereses(d),im=interesMes(d),s=saldo(d),e=estado(d),p=t>0?Math.min(100,a/t*100):0,wa=c&&s>0?waLink(d):null,pT='abono';
   var pagos=(d.pagos||[]).slice().sort(function(x,y){return x.fecha<y.fecha?-1:x.fecha>y.fecha?1:0});
   var h='<h3>'+esc(d.nombre)+' <span class="tag '+(c?'ing':'gas')+'">'+(c?'ME DEBE':'LE DEBO')+'</span> <span class="tag '+e+'">'+EST[e]+'</span></h3>'+
    '<p class="mut" style="margin:4px 0 12px">'+esc(d.concepto||'Sin concepto')+' · desde '+fFecha(d.fecha)+(d.vence?' · vence '+fFecha(d.vence)+(s>0?' ('+diasTxt(d.vence)+')':''):'')+'</p>'+
-   '<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px">'+st('Total',fmt(t),'',cargos(d)?'incluye cargos':'')+st('Abonado',fmt(a),'up',p.toFixed(0)+'%')+st('Saldo',fmt(s),s>0?(c?'up':'dn'):'','falta')+'</div>'+
+   '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin-bottom:6px">'+st('Total',fmt(t),'',cargos(d)?'incluye cargos':'capital')+st('Abono capital',fmt(a),'up',p.toFixed(0)+'% pagado')+st(c?'Intereses':'Intereses',fmt(ins),'int','no bajan la deuda')+st('Saldo',fmt(s),s>0?(c?'up':'dn'):'','falta')+'</div>'+
    '<div class="barra"><i style="width:'+p.toFixed(1)+'%"></i></div>'+
+   (d.tasa?'<p class="mut" style="margin:4px 0 0;font-size:13px">Interés pactado: <b class="int">'+String(d.tasa).replace('.',',')+'% mensual</b>'+(im?' → <b class="int">'+fmt(im)+'</b> por mes sobre el saldo actual':'')+'</p>':'')+
    ((d.tel||wa)?'<div class="acc" style="margin:10px 0">'+(d.tel?'<a class="btn sec sm" style="text-decoration:none" href="tel:'+esc(String(d.tel).replace(/[^\d+]/g,''))+'">📞 '+esc(d.tel)+'</a>':'')+(wa?'<a class="btn ing sm" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(wa)+'">💬 Recordar por WhatsApp</a>':'')+'</div>':'')+
    (d.notas?'<div class="box2">'+esc(d.notas).replace(/\n/g,'<br>')+'</div>':'')+
    ((d.imgs||[]).length?'<div class="thumbs" id="dImgs"></div>':'')+
    '<h4 style="margin:14px 0 4px">Historial</h4><div class="li" style="cursor:default"><span><span class="mut">'+fFecha(d.fecha)+'</span> · Deuda inicial</span><b>'+fmt(+d.monto)+'</b></div>'+
-   pagos.map(function(x){var ab=x.t==='abono';return '<div class="li" style="cursor:default"><span><span class="mut">'+fFecha(x.fecha)+'</span> · '+(ab?'<b class="up">Abono</b>':'<b class="dn">Cargo</b>')+(x.metodo?' · '+esc(x.metodo):'')+(x.mov?' · 🔗':'')+(x.nota?' <span class="mut">· '+esc(x.nota)+'</span>':'')+'</span><span><b class="'+(ab?'up':'dn')+'">'+(ab?'-':'+')+fmt(+x.monto)+'</b> <button class="btn dng sm" data-delp="'+x.id+'" title="Borrar">×</button></span></div>'}).join('')+
-   '<div class="box2"><div class="seg" style="margin-bottom:10px"><button type="button" id="pA">💵 Abono (paga)</button><button type="button" id="pC">➕ Cargo (debe más)</button></div><div class="form">'+
+   pagos.map(function(x){var ab=x.t==='abono',it=x.t==='interes',kc=ab?'up':it?'int':'dn';return '<div class="li" style="cursor:default"><span><span class="mut">'+fFecha(x.fecha)+'</span> · <b class="'+kc+'">'+(TIPOP[x.t]||x.t)+'</b>'+(x.metodo?' · '+esc(x.metodo):'')+(x.mov?' · 🔗':'')+(x.nota?' <span class="mut">· '+esc(x.nota)+'</span>':'')+'</span><span><b class="'+kc+'">'+(ab?'-':it?'':'+')+fmt(+x.monto)+'</b>'+(it?' <span class="mut" style="font-size:11px">(no baja)</span>':'')+' <button class="btn dng sm" data-delp="'+x.id+'" title="Borrar">×</button></span></div>'}).join('')+
+   '<div class="box2"><div class="seg" style="margin-bottom:8px"><button type="button" id="pA">💵 Abono a capital</button><button type="button" id="pI">% Intereses</button><button type="button" id="pC">➕ Cargo</button></div><p class="mut" id="pAy" style="margin:0 0 10px;font-size:13px"></p><div class="form">'+
    '<div><label>Fecha</label><input type="date" id="pF" value="'+hoyStr()+'"></div><div><label>Valor</label>'+mIn('pM','',s>0?fN(s):'0')+'</div>'+
    '<div><label>Método</label><select id="pMet"><option value="">-</option>'+V.l.metodos.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></div>'+
    '<div><label>Nota</label><input id="pN" maxlength="80" placeholder="Opcional"></div>'+
@@ -701,14 +709,18 @@ function detalleDeuda(id,enfocar){
    '<div class="acc" style="margin-top:12px"><button class="btn sec" id="dEd">✏️ Editar</button><button class="btn dng" id="dDel">Eliminar</button><button class="btn sec" id="dCl">Cerrar</button></div>';
   abrirM(h);verImgs(d.imgs,'dImgs');
   var cajaTxt=function(){var ab=pT==='abono';
+    if(pT==='interes')return c?'Sumarlo a mis ingresos (intereses cobrados)':'Sumarlo a mis gastos (intereses pagados)';
     return ab?(c?'Sumarlo a mis ingresos (me entró dinero)':'Sumarlo a mis gastos (me salió dinero)'):(c?'Registrarlo como gasto (le presté más dinero en efectivo)':'Registrarlo como ingreso (me prestaron más dinero en efectivo)')};
-  var pp=function(){$('pA').className=pT==='abono'?'on buy':'';$('pC').className=pT==='cargo'?'on sell':'';$('pCaja').checked=pT==='abono';$('pCajaT').textContent=cajaTxt();$('pOk').textContent=pT==='abono'?'Registrar abono':'Registrar cargo'};pp();
-  $('pA').onclick=function(){pT='abono';pp()};$('pC').onclick=function(){pT='cargo';pp()};
+  var AYU={abono:'Baja la deuda: se descuenta del saldo.',interes:'Los intereses NO bajan la deuda: el saldo sigue igual. Quedan como '+(c?'ganancia (ingreso)':'gasto')+'.',cargo:'Aumenta la deuda (le prestaste más, o te prestaron más).'};
+  var pp=function(){$('pA').className=pT==='abono'?'on buy':'';$('pI').className=pT==='interes'?'on int':'';$('pC').className=pT==='cargo'?'on sell':'';$('pCaja').checked=pT!=='cargo';$('pCajaT').textContent=cajaTxt();$('pAy').textContent=AYU[pT];
+    $('pOk').textContent={abono:'Registrar abono a capital',interes:'Registrar intereses',cargo:'Registrar cargo'}[pT];if($('pTodo'))$('pTodo').classList.toggle('hide',pT!=='abono');
+    $('pM').placeholder=pT==='interes'?(im?fN(im):'0'):pT==='abono'&&s>0?fN(s):'0';if(pT==='interes'&&im&&!$('pM').value)$('pM').value=fN(im)};pp();
+  $('pA').onclick=function(){pT='abono';pp()};$('pI').onclick=function(){pT='interes';pp()};$('pC').onclick=function(){pT='cargo';pp()};
   var registrar=function(monto){var E=$('pE');E.textContent='';var f=$('pF').value;
     if(!f){E.textContent='Falta la fecha';return}if(!monto||monto<=0){E.textContent='Escribe el valor';return}
     if(pT==='abono'&&monto>s+0.001&&!confirm('El abono ('+fmt(monto)+') es mayor que el saldo ('+fmt(s)+'). ¿Registrarlo igual?'))return;
     $('pOk').disabled=true;
-    agregarPago(d,pT,f,monto,$('pN').value.trim(),$('pMet').value,$('pCaja').checked).then(function(){render();detalleDeuda(d.id);toast(saldo(d)<=0?'✔ Deuda saldada':(pT==='abono'?'Abono registrado':'Cargo registrado'))}).catch(function(e){$('pOk').disabled=false;E.textContent='No se pudo guardar: '+msgErr(e)})};
+    agregarPago(d,pT,f,monto,$('pN').value.trim(),$('pMet').value,$('pCaja').checked).then(function(){render();detalleDeuda(d.id);toast(pT==='abono'&&saldo(d)<=0?'✔ Deuda saldada':({abono:'Abono a capital registrado',interes:'Intereses registrados',cargo:'Cargo registrado'})[pT])}).catch(function(e){$('pOk').disabled=false;E.textContent='No se pudo guardar: '+msgErr(e)})};
   $('pOk').onclick=function(){registrar(money('pM'))};
   if($('pTodo'))$('pTodo').onclick=function(){pT='abono';pp();registrar(s)};
   $('modalBody').querySelectorAll('[data-delp]').forEach(function(b){b.onclick=function(){borrarPago(d,b.getAttribute('data-delp'))}});
@@ -718,15 +730,15 @@ function detalleDeuda(id,enfocar){
   if(enfocar)setTimeout(function(){var el=$('pM');if(el){el.scrollIntoView({block:'center'});el.focus()}},50)}
 function agregarPago(d,t,fecha,monto,nota,metodo,enCaja){
   var p={id:'p'+rid(),t:t,fecha:fecha,monto:monto,nota:nota,metodo:metodo},mv=null;
-  if(enCaja){var c=d.lado==='cobrar',tipo=(c===(t==='abono'))?'I':'G';
-    var cat=t==='abono'?(tipo==='I'?'Cobro de deuda':'Pago de deuda'):(tipo==='G'?'Préstamo dado':'Préstamo recibido');
-    mv={id:'m'+rid(),lid:d.lid,tipo:tipo,fecha:fecha,concepto:(t==='abono'?'Abono':'Cargo')+' · '+d.nombre+(d.concepto?' ('+d.concepto+')':''),cat:cat,monto:monto,metodo:metodo,notas:nota,imgs:[],creado:Date.now(),deuda:{id:d.id,p:p.id}};
+  if(enCaja){var c=d.lado==='cobrar',tipo=(c===(t!=='cargo'))?'I':'G';
+    var cat=t==='interes'?(tipo==='I'?'Intereses cobrados':'Intereses pagados'):t==='abono'?(tipo==='I'?'Cobro de deuda':'Pago de deuda'):(tipo==='G'?'Préstamo dado':'Préstamo recibido');
+    mv={id:'m'+rid(),lid:d.lid,tipo:tipo,fecha:fecha,concepto:(TIPOP[t]||t)+' · '+d.nombre+(d.concepto?' ('+d.concepto+')':''),cat:cat,monto:monto,metodo:metodo,notas:nota,imgs:[],creado:Date.now(),deuda:{id:d.id,p:p.id}};
     p.mov=mv.id}
   var nd=Object.assign({},d,{pagos:(d.pagos||[]).concat([p])});
   return Promise.all([nubeSet('deudas',nd),mv?nubeSet('movs',mv):null]).then(function(){d.pagos=nd.pagos;if(mv)ALL.movs.push(mv);refiltrar()})}
 function borrarPago(d,pid){
   var p=(d.pagos||[]).filter(function(x){return x.id===pid})[0];if(!p)return;
-  if(!confirm('¿Borrar este '+(p.t==='abono'?'abono':'cargo')+' de '+fmt(+p.monto)+'?'+(p.mov?' También se borrará el movimiento ligado en ingresos/gastos.':'')))return;
+  if(!confirm('¿Borrar '+(TIPOP[p.t]||p.t).toLowerCase()+' de '+fmt(+p.monto)+'?'+(p.mov?' También se borrará el movimiento ligado en ingresos/gastos.':'')))return;
   var nd=Object.assign({},d,{pagos:d.pagos.filter(function(x){return x.id!==pid})});
   nubeSet('deudas',nd).then(function(){d.pagos=nd.pagos;if(p.mov){nubeDel('movs',p.mov);ALL.movs=ALL.movs.filter(function(m){return m.id!==p.mov})}refiltrar();render();detalleDeuda(d.id);toast('Borrado')}).catch(function(e){toast(msgErr(e))})}
 
@@ -748,7 +760,7 @@ function vCalendario(){
     var pgs=[];V.deudas.forEach(function(x){(x.pagos||[]).forEach(function(p){if(p.fecha===calSel&&!p.mov)pgs.push({d:x,p:p})})});
     h+='<div class="card" style="margin-top:14px"><div class="calh"><h3>'+fFecha(calSel)+'</h3><span><button class="btn ing sm" id="cAddI">+ Ingreso</button> <button class="btn gas sm" id="cAddG">+ Gasto</button></span></div>';
     h+=os2.length?os2.map(filaMov).join('')+'<div class="li" style="cursor:default"><span class="mut">Total del día</span><b class="'+cls(neto(os2))+'">'+fmt(neto(os2))+'</b></div>':'<p class="mut" style="margin:0 0 8px">Sin ingresos ni gastos este día.</p>';
-    if(pgs.length)h+='<h4 style="margin:12px 0 4px">Abonos y cargos de deudas (no pasados a caja)</h4>'+pgs.map(function(z){return '<div class="li" data-dd="'+z.d.id+'"><span>'+(z.p.t==='abono'?'Abono':'Cargo')+' · <b>'+esc(z.d.nombre)+'</b></span><b>'+fmt(+z.p.monto)+'</b></div>'}).join('');
+    if(pgs.length)h+='<h4 style="margin:12px 0 4px">Pagos de deudas (no pasados a caja)</h4>'+pgs.map(function(z){return '<div class="li" data-dd="'+z.d.id+'"><span>'+(TIPOP[z.p.t]||z.p.t)+' · <b>'+esc(z.d.nombre)+'</b></span><b>'+fmt(+z.p.monto)+'</b></div>'}).join('');
     if(vs2.length)h+='<h4 style="margin:12px 0 4px">⏰ Vencen este día</h4>'+vs2.map(filaDeuda).join('');
     h+='<div style="margin-top:12px"><label>Nota del día</label><textarea id="cNota" placeholder="Pendientes, recordatorios, lo que pasó hoy…">'+esc(nota)+'</textarea></div><button class="btn sm" id="cGuardar" style="margin-top:8px">Guardar nota</button></div>'}
   $('v-calendario').innerHTML=h;
@@ -841,8 +853,8 @@ function vAjustes(){
     borrarDatosLibro(id).then(function(){ALL.notas[id]={};vista();guardar();render();toast('Datos borrados')}).catch(function(e){alert('No se pudo borrar: '+msgErr(e))})}};
   $('aExp').onclick=function(){toast('Preparando copia…');imgAll().catch(function(){return []}).then(function(a){var x=limpio({app:'mis-cuentas',v:1,libros:ALL.libros,activo:ALL.activo,notas:ALL.notas,glob:ALL.glob,movs:ALL.movs,deudas:ALL.deudas});x.imgs={};a.forEach(function(i){x.imgs[i.id]=i.data});bajar('cuentas-'+user+'-'+hoyStr()+'.json',JSON.stringify(x),'application/json')})};
   $('aCsvM').onclick=function(){bajar('movimientos-'+(l.nombre||'libro')+'.csv',csvMovs(ordMovs(V.movs)),'text/csv')};
-  $('aCsvD').onclick=function(){var r=[['Tipo','Persona','Telefono','Concepto','Fecha','Vence','Total','Abonado','Saldo','Estado','Notas']];
-    V.deudas.forEach(function(d){r.push([d.lado==='cobrar'?'Me debe':'Le debo',d.nombre,d.tel,d.concepto,d.fecha,d.vence,totalDeuda(d),abonado(d),saldo(d),EST[estado(d)],d.notas])});
+  $('aCsvD').onclick=function(){var r=[['Tipo','Persona','Telefono','Concepto','Fecha','Vence','Total','Abonado a capital','Intereses','Interes mensual %','Saldo','Estado','Notas']];
+    V.deudas.forEach(function(d){r.push([d.lado==='cobrar'?'Me debe':'Le debo',d.nombre,d.tel,d.concepto,d.fecha,d.vence,totalDeuda(d),abonado(d),intereses(d),d.tasa||'',saldo(d),EST[estado(d)],d.notas])});
     bajar('deudas-'+(l.nombre||'libro')+'.csv',csv(r),'text/csv')};
   $('aImp').onclick=function(){$('aFile').click()};
   $('aFile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){var x;try{x=JSON.parse(rd.result);if(!x||x.app!=='mis-cuentas'||!Array.isArray(x.libros)||!x.libros.length)throw 0}catch(e){alert('Archivo no válido. Debe ser una copia descargada desde esta app.');return}
