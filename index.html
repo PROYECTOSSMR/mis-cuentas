@@ -59,6 +59,30 @@ textarea{min-height:70px;resize:vertical}
 #login .o2{width:300px;height:300px;background:#6d28d9;bottom:6%;right:10%;animation-delay:-6s}
 @keyframes flota{to{transform:translate(40px,-30px) scale(1.12)}}
 #login .pie{position:absolute;left:0;right:0;bottom:0;z-index:1}
+#login{padding:28px 16px 70px}
+.lwrap{position:relative;z-index:1;display:grid;grid-template-columns:390px 460px;gap:22px;align-items:start}
+.lwrap>.card{max-width:none!important}
+@media(max-width:920px){.lwrap{grid-template-columns:1fr;width:100%;max-width:440px}}
+.planes{display:grid;gap:14px}
+.planes h2{font-size:22px;text-align:center}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.pgrid{grid-template-columns:1fr}}
+.plan{position:relative;border-radius:14px;padding:16px 14px;background:rgba(255,255,255,.035);border:1px solid var(--line2);text-align:center}
+.plan.top{border-color:rgba(34,211,238,.6);background:linear-gradient(180deg,rgba(34,211,238,.12),rgba(139,92,246,.06));box-shadow:0 0 30px -10px rgba(34,211,238,.6)}
+.plan .badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--acc),var(--vio));color:#03111a;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:99px}
+.plan .pn{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.plan .pp{font-family:var(--fd);font-size:34px;font-weight:700;margin:4px 0 0;line-height:1.1}
+.plan .pp small{font-size:14px;color:var(--mut);font-weight:500}
+.plan .pe{font-size:12px;color:var(--mut);margin-top:4px}
+.pago{border-radius:14px;padding:14px;background:rgba(0,0,0,.25);border:1px dashed rgba(34,211,238,.4)}
+.pago .num{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;flex-wrap:wrap}
+.pago .num b{font-family:var(--fd);font-size:22px;letter-spacing:.06em;color:#67e8f9;text-shadow:0 0 18px rgba(34,211,238,.45)}
+.pasos{margin:0;padding-left:20px;font-size:13px;color:var(--mut);display:grid;gap:4px;text-align:left}
+.pasos b{color:var(--tx)}
+.aviso{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:var(--r);padding:11px 16px;margin-bottom:16px;border:1px solid rgba(251,191,36,.45);background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));color:#fde68a;font-weight:600}
+.tag.activo{background:rgba(34,227,160,.1);color:#34f5b5;border-color:rgba(34,227,160,.35)}
+.tag.bloqueado,.tag.vencido{background:rgba(255,77,109,.1);color:#ff8fa3;border-color:rgba(255,77,109,.35)}
+.usel{width:auto;padding:6px 8px;font-size:13px}
 @media(max-width:600px){#login .marca{justify-content:space-between;padding:36px 8px 70px}}
 .err{color:#ff8fa3;font-size:13px;min-height:18px}
 .acad{text-align:center;font-size:11px;letter-spacing:.32em;color:var(--acc);font-weight:700;margin-top:-6px;text-shadow:0 0 18px rgba(34,211,238,.6)}
@@ -173,6 +197,7 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
 <div id="login">
   <div class="orb o1"></div><div class="orb o2"></div>
   <div class="marca" aria-hidden="true"><span class="m1">Cuentas</span><span class="m2">Ingresos · Gastos · Deudas</span></div>
+  <div class="lwrap">
   <div class="card">
     <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lgL)"/><path d="M9 27l7-7 5 4 10-11" fill="none" stroke="#03111a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2.7" fill="#03111a"/></svg></div>
     <h1>Mis <span class="grad">Cuentas</span></h1>
@@ -183,19 +208,22 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
     <div><label>Contraseña</label><input id="lPass" type="password" placeholder="Tu contraseña" autocomplete="current-password"></div>
     <div id="lNewBox" class="hide" style="display:grid;gap:12px">
       <div><label>Repite la contraseña</label><input id="lPass2" type="password" placeholder="Repite la contraseña" autocomplete="new-password"></div>
-      <p class="mut" style="margin:0;font-size:12px">Al crear tu cuenta quedará <b>pendiente</b> hasta que el administrador la apruebe.</p>
+      <p class="mut" style="margin:0;font-size:12px">Al crear tu cuenta quedará <b>pendiente</b> hasta que confirmemos el pago de tu suscripción.</p>
     </div>
     <div class="err" id="lErr"></div>
     <button class="btn" id="lBtn">Entrar</button>
     <p class="mut" style="margin:0;text-align:center;font-size:12px">¿Olvidaste tu contraseña? Pídele ayuda al administrador.</p>
   </div>
+  <div class="card planes" id="lPlanes"></div>
+  </div>
   <div class="pie">© <span class="anio">2026</span> Mis Cuentas · Todos los derechos reservados</div>
 </div>
 
 <div id="espera" class="hide" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:16px">
-  <div class="card" style="width:100%;max-width:420px;display:grid;gap:12px;text-align:center">
+  <div class="card" style="width:100%;max-width:520px;display:grid;gap:12px;text-align:center">
     <h2 id="esT">Cuenta pendiente</h2>
     <p class="mut" id="esM" style="margin:0"></p>
+    <div id="esP" class="planes" style="text-align:left"></div>
     <button class="btn" id="esR">Revisar de nuevo</button>
     <button class="btn sec" id="esS">Salir</button>
   </div>
@@ -220,6 +248,7 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
     </div>
   </header>
 
+  <div id="avisoSus" class="aviso hide"></div>
   <div id="cbar" class="cbar"></div>
   <section id="v-resumen"></section>
   <section id="v-nuevo" class="hide"></section>
@@ -254,6 +283,11 @@ var FB={
 var ADMIN_UID='RzmhYB8ndpbslZ982ufSluTlxNG3';
 // Colección propia: la aprobación y los datos de Mis Cuentas NO se mezclan con el journal
 var COL='cuentas_usuarios';
+// ====== SUSCRIPCIONES (cambia aquí precios y datos de pago) ======
+var PAGO={banco:'Bancolombia',tipo:'Cuenta de ahorros',numero:'91257950501',titular:'Samir Berrio',whatsapp:'3003840905'};
+var PLANES=[{id:'mensual',nombre:'Mensual',precio:10,per:'mes',meses:1,nota:'Pago mes a mes'},
+            {id:'anual',nombre:'Anual',precio:99,per:'año',meses:12,nota:'Ahorras 21 USD al año',top:'MEJOR PRECIO'}];
+var SUS=null;
 document.querySelectorAll('.anio').forEach(function(e){e.textContent=new Date().getFullYear()});
 var fbApp=initializeApp(FB,'mis-cuentas'),auth=getAuth(fbApp),db=getFirestore(fbApp);
 var $=function(id){return document.getElementById(id)};
@@ -360,6 +394,27 @@ function waLink(d){var t=String(d.tel||'').replace(/\D/g,'');if(t.length===10)t=
   var msg='Hola '+d.nombre+', te escribo para recordarte el saldo pendiente de '+fmt(saldo(d))+(d.concepto?' por '+d.concepto:'')+(d.vence?' (fecha acordada: '+fFecha(d.vence)+')':'')+'. ¡Gracias!';
   return 'https://wa.me/'+t+'?text='+encodeURIComponent(msg)}
 
+// ====== suscripciones ======
+function masMeses(f,n){var p=f.split('-'),d=new Date(+p[0],p[1]-1+n,+p[2]);if(d.getDate()!==+p[2])d=new Date(d.getFullYear(),d.getMonth(),0);return ymd(d)}
+function planesHTML(titulo,usuario){
+  var wa=String(PAGO.whatsapp||'').replace(/\D/g,'');if(wa.length===10)wa='57'+wa;
+  var msg='Hola, te envío el comprobante de pago de mi suscripción a Mis Cuentas.'+(usuario?' Mi usuario es: '+usuario:'');
+  return (titulo?'<h2>Planes de <span class="grad">suscripción</span></h2><p class="mut" style="margin:-6px 0 0;text-align:center;font-size:13px">Ingresos, gastos y deudas en la nube, desde cualquier dispositivo.</p>':'')+
+   '<div class="pgrid">'+PLANES.map(function(p){return '<div class="plan'+(p.top?' top':'')+'">'+(p.top?'<span class="badge">'+p.top+'</span>':'')+
+     '<div class="pn">'+p.nombre+'</div><div class="pp">'+p.precio+' <small>USD / '+p.per+'</small></div><div class="pe">'+p.nota+'</div></div>'}).join('')+'</div>'+
+   '<div class="pago"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Paga por transferencia a</div>'+
+     '<div style="font-weight:700;margin-top:4px">'+esc(PAGO.banco)+' · '+esc(PAGO.tipo)+'</div>'+
+     '<div class="num"><b>'+esc(PAGO.numero)+'</b><button type="button" class="btn sec sm" data-copy="'+esc(PAGO.numero)+'">📋 Copiar</button></div>'+
+     (PAGO.titular?'<div class="mut" style="font-size:13px">Titular: <b style="color:var(--tx)">'+esc(PAGO.titular)+'</b></div>':'')+
+     '<div class="mut" style="font-size:12px;margin-top:4px">Puedes pagar el equivalente en pesos colombianos (COP) al cambio del día.</div></div>'+
+   '<ol class="pasos"><li><b>Crea tu cuenta</b> en esta página (pestaña "Crear cuenta").</li><li><b>Transfiere</b> el valor del plan que elijas.</li><li><b>Envía el comprobante</b> al administrador con tu nombre de usuario. Activamos tu cuenta y listo.</li></ol>'+
+   (wa.length>=11?'<a class="btn ing" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Enviar comprobante por WhatsApp</a>':'')}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy');
+  var ok=function(){var o=b.textContent;b.textContent='✔ Copiado';setTimeout(function(){b.textContent=o},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(function(){prompt('Copia el número:',t)});else prompt('Copia el número:',t)});
+$('lPlanes').innerHTML=planesHTML(true);
+function verPlanes(){abrirM('<div class="planes">'+planesHTML(true,user)+'<button class="btn sec" id="vpC">Cerrar</button></div>');$('vpC').onclick=cerrarM}
+
 // ====== cuentas de usuario (Firebase Auth) ======
 var modo='in';
 function emailDe(u){var s=u.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9._-]/g,'-').replace(/\.{2,}/g,'.').replace(/^[.-]+|[.]+$/g,'');return s.length>=3?s+'@journal.app':null}
@@ -376,7 +431,7 @@ $('lTIn').onclick=function(){setModo('in')};$('lTNew').onclick=function(){setMod
 $('lBtn').onclick=login;
 function pantalla(p){$('cargando').classList.add('hide');$('cargando').style.display='none';
   $('login').classList.toggle('hide',p!=='login');$('app').classList.toggle('hide',p!=='app');
-  $('espera').classList.toggle('hide',p!=='espera');$('espera').style.display=p==='espera'?'flex':'none'}
+  $('espera').classList.toggle('hide',p!=='espera');$('espera').style.display=p==='espera'?'flex':'none';$('pieApp').classList.toggle('hide',p==='login')}
 function login(){
   var n=$('lUser').value.trim(),p=$('lPass').value,E=$('lErr');E.textContent='';
   if(!n){E.textContent='Escribe tu usuario';return}
@@ -398,36 +453,54 @@ function iniciar(u){
   return getDoc(rU()).then(function(d){
     if(!d.exists()){var nom=(u.email||'usuario').split('@')[0];return setDoc(rU(),{nombre:nom,estado:'pendiente',creado:serverTimestamp()}).then(function(){return {nombre:nom,estado:'pendiente'}})}
     return d.data()}).then(function(x){
-    user=x.nombre;
-    if(x.estado==='activo')return cargarNube().then(entrar);
+    user=x.nombre;SUS=x;
+    if(x.estado==='activo'){if(x.vence&&x.vence<hoyStr())return espera('vencido');return cargarNube().then(entrar)}
     espera(x.estado)}).catch(falla)}
 function falla(e){pantalla('login');$('lErr').textContent=msgErr(e)}
 function espera(est){pantalla('espera');
-  $('esT').textContent=est==='bloqueado'?'Acceso bloqueado':'Cuenta pendiente de aprobación';
-  $('esM').textContent=est==='bloqueado'?'El administrador desactivó tu acceso. Comunícate con él.':'Hola '+user+'. Tu cuenta se creó bien. Cuando el administrador la apruebe podrás entrar. Toca "Revisar de nuevo" para comprobar.'}
+  $('esT').textContent=est==='bloqueado'?'Acceso bloqueado':est==='vencido'?'Tu suscripción venció':'Activa tu suscripción';
+  $('esM').textContent=est==='bloqueado'?'El administrador desactivó tu acceso. Comunícate con él.':
+    est==='vencido'?'Hola '+user+'. Tu suscripción venció el '+fFecha(SUS&&SUS.vence)+'. Tus datos siguen guardados: renueva para volver a entrar.':
+    'Hola '+user+'. Tu cuenta se creó bien. Elige tu plan y paga; cuando confirmemos el pago se activa tu cuenta. Luego toca "Revisar de nuevo".';
+  $('esP').innerHTML=est==='bloqueado'?'':planesHTML(false,user)}
 $('esR').onclick=function(){if(auth.currentUser)iniciar(auth.currentUser)};
 $('esS').onclick=function(){salir()};
-function entrar(){$('hola').textContent='· '+user;$('tUsu').classList.toggle('hide',!esAdmin);pantalla('app');tab='resumen';render();if(esAdmin)contarPend()}
+function entrar(){$('hola').textContent='· '+user+(!esAdmin&&SUS&&SUS.vence?' · plan '+(SUS.plan||'')+' hasta '+fFecha(SUS.vence):'');
+  var av=$('avisoSus'),dl=(!esAdmin&&SUS&&SUS.vence)?difDias(SUS.vence):null;
+  if(dl!=null&&dl<=5){av.innerHTML='<span>⏳ Tu suscripción vence '+(dl===0?'hoy':'en '+dl+' día'+(dl===1?'':'s'))+' ('+fFecha(SUS.vence)+'). Renueva para no perder el acceso.</span><button class="btn sm" id="avR">Cómo renovar</button>';av.classList.remove('hide');$('avR').onclick=verPlanes}else av.classList.add('hide');$('tUsu').classList.toggle('hide',!esAdmin);pantalla('app');tab='resumen';render();if(esAdmin)contarPend()}
 function salir(){signOut(auth).then(function(){location.reload()})}
 
 // ====== administrador: usuarios ======
 function contarPend(){getDocs(collection(db,COL)).then(function(q){var n=0;q.forEach(function(d){if(d.data().estado==='pendiente')n++});$('tUsu').textContent='Usuarios'+(n?' ('+n+')':'')}).catch(function(){})}
 function vUsuarios(){
-  $('v-usuarios').innerHTML='<div class="card"><div class="calh"><h3>Usuarios</h3><button class="btn sec sm" id="uR">Actualizar</button></div><div id="uL" class="mut">Cargando…</div></div>';
+  $('v-usuarios').innerHTML='<div class="card"><div class="calh"><h3>Usuarios y suscripciones</h3><button class="btn sec sm" id="uR">Actualizar</button></div>'+
+   '<p class="mut" style="margin:0 0 10px;font-size:13px">Cuando un cliente te pague, elige el plan y toca <b>Activar</b>. Si ya estaba activo, el tiempo se suma a su fecha actual. Al vencer, su acceso se bloquea solo.</p><div id="uL" class="mut">Cargando…</div></div>';
   $('uR').onclick=vUsuarios;
   getDocs(collection(db,COL)).then(function(q){
-    var a=[];q.forEach(function(d){var x=d.data();a.push({id:d.id,nombre:x.nombre,estado:x.estado,t:x.creado&&x.creado.toMillis?x.creado.toMillis():0})});
-    var ord={pendiente:0,activo:1,bloqueado:2};a.sort(function(x,y){return ((ord[x.estado]||0)-(ord[y.estado]||0))||(y.t-x.t)});
+    var hoy=hoyStr(),a=[];q.forEach(function(d){var x=d.data();if(d.id===ADMIN_UID)return;var est=x.estado==='activo'&&x.vence&&x.vence<hoy?'vencido':x.estado;
+      a.push({id:d.id,nombre:x.nombre,estado:est,plan:x.plan||'',vence:x.vence||'',t:x.creado&&x.creado.toMillis?x.creado.toMillis():0})});
+    var ord={pendiente:0,vencido:1,activo:2,bloqueado:3};a.sort(function(x,y){return ((ord[x.estado]||0)-(ord[y.estado]||0))||(y.t-x.t)});
     if(!a.length){$('uL').textContent='Todavía no se ha registrado nadie.';return}
-    var h='<div class="tw"><table><thead><tr><th>Usuario</th><th>Estado</th><th>Registro</th><th></th></tr></thead><tbody>';
-    a.forEach(function(x){
-      var col=x.estado==='activo'?'up':x.estado==='bloqueado'?'dn':'';
-      h+='<tr><td>'+esc(x.nombre)+'</td><td class="'+col+'"><b>'+esc(x.estado)+'</b></td><td>'+(x.t?new Date(x.t).toLocaleDateString():'-')+'</td><td>'+
-        (x.estado!=='activo'?'<button class="btn sm" data-u="'+x.id+'" data-e="activo">Aprobar</button> ':'')+
-        (x.estado!=='bloqueado'?'<button class="btn dng sm" data-u="'+x.id+'" data-e="bloqueado">Bloquear</button>':'')+'</td></tr>'});
+    var act=a.filter(function(x){return x.estado==='activo'}).length,pen=a.filter(function(x){return x.estado==='pendiente'}).length,ven=a.filter(function(x){return x.estado==='vencido'}).length;
+    var h='<div class="stats">'+st('Activos',String(act),'up','con acceso')+st('Pendientes',String(pen),pen?'int':'','esperando pago')+st('Vencidos',String(ven),ven?'dn':'','deben renovar')+'</div>'+
+      '<div class="tw"><table><thead><tr><th>Usuario</th><th>Estado</th><th>Plan</th><th>Vence</th><th>Registro</th><th>Activar / renovar</th><th></th></tr></thead><tbody>';
+    a.forEach(function(x){var dl=x.vence?difDias(x.vence):null;
+      h+='<tr><td><b>'+esc(x.nombre)+'</b></td><td><span class="tag '+(x.estado==='pendiente'?'pendiente':x.estado)+'">'+esc(String(x.estado).toUpperCase())+'</span></td>'+
+        '<td>'+(x.plan?esc(x.plan==='libre'?'Sin vencimiento':x.plan.charAt(0).toUpperCase()+x.plan.slice(1)):'-')+'</td>'+
+        '<td class="'+(dl!=null&&dl<0?'dn':dl!=null&&dl<=5?'int':'')+'">'+(x.vence?fFecha(x.vence)+'<br><span class="mut" style="font-size:11px">'+(dl<0?'hace '+(-dl)+' días':dl===0?'hoy':'en '+dl+' días')+'</span>':'-')+'</td>'+
+        '<td>'+(x.t?new Date(x.t).toLocaleDateString():'-')+'</td>'+
+        '<td><select class="usel" data-pl="'+x.id+'"><option value="mensual">+1 mes (10 USD)</option><option value="anual">+1 año (99 USD)</option><option value="libre">Sin vencimiento</option></select> <button class="btn sm" data-act="'+x.id+'">Activar</button></td>'+
+        '<td>'+(x.estado!=='bloqueado'?'<button class="btn dng sm" data-blq="'+x.id+'">Bloquear</button>':'')+'</td></tr>'});
     $('uL').innerHTML=h+'</tbody></table></div>';
-    $('uL').querySelectorAll('button[data-u]').forEach(function(b){b.onclick=function(){
-      b.disabled=true;updateDoc(doc(db,COL,b.getAttribute('data-u')),{estado:b.getAttribute('data-e')}).then(function(){toast('Listo');vUsuarios();contarPend()}).catch(function(e){b.disabled=false;toast(msgErr(e))})}})
+    var por={};a.forEach(function(x){por[x.id]=x});
+    $('uL').querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){
+      var id=b.getAttribute('data-act'),x=por[id],pl=$('uL').querySelector('[data-pl="'+id+'"]').value,plan=PLANES.filter(function(p){return p.id===pl})[0];
+      var base=x.vence&&x.vence>=hoy?x.vence:hoy,vence=plan?masMeses(base,plan.meses):null;
+      if(!confirm('¿Activar a "'+x.nombre+'" '+(plan?'con plan '+plan.nombre.toLowerCase()+' hasta el '+fFecha(vence):'sin fecha de vencimiento')+'?'))return;
+      var p=vence?vence.split('-'):null;
+      b.disabled=true;updateDoc(doc(db,COL,id),{estado:'activo',plan:pl,vence:vence,venceTs:vence?new Date(+p[0],p[1]-1,+p[2],23,59,59):null}).then(function(){toast('Activado');vUsuarios();contarPend()}).catch(function(e){b.disabled=false;toast(msgErr(e))})}});
+    $('uL').querySelectorAll('[data-blq]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-blq');if(!confirm('¿Bloquear a "'+por[id].nombre+'"?'))return;
+      b.disabled=true;updateDoc(doc(db,COL,id),{estado:'bloqueado'}).then(function(){toast('Bloqueado');vUsuarios();contarPend()}).catch(function(e){b.disabled=false;toast(msgErr(e))})}})
   }).catch(function(e){$('uL').textContent='No se pudo cargar: '+msgErr(e)})}
 
 // ====== navegación ======
@@ -823,7 +896,9 @@ function vGlobal(){
 // ====== AJUSTES ======
 function vAjustes(){
   var l=V.l,g=ALL.glob||{};
-  $('v-ajustes').innerHTML='<div class="grid2"><div class="card"><h3 style="margin-bottom:10px">Este libro</h3><div class="form">'+
+  $('v-ajustes').innerHTML=(!esAdmin&&SUS?'<div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3>Mi suscripción</h3><span class="mut">'+
+     (SUS.vence?'Plan '+esc(SUS.plan||'')+' · activa hasta el <b style="color:var(--tx)">'+fFecha(SUS.vence)+'</b> ('+(difDias(SUS.vence)===0?'vence hoy':'quedan '+difDias(SUS.vence)+' días')+')':'Activa, sin fecha de vencimiento')+
+     '</span></div>'+(SUS.vence?'<button class="btn sm" id="aRenov">Cómo renovar</button>':'')+'</div>':'')+'<div class="grid2"><div class="card"><h3 style="margin-bottom:10px">Este libro</h3><div class="form">'+
    '<div><label>Nombre del libro</label><input id="aNom" maxlength="40" value="'+esc(l.nombre)+'"></div>'+
    '<div><label>Tipo</label><select id="aTipo">'+Object.keys(CT).map(function(k){return '<option value="'+k+'"'+(l.tipo===k?' selected':'')+'>'+CT[k]+'</option>'}).join('')+'</select></div>'+
    '<div><label>Dinero con el que empezaste</label>'+mIn('aIni',+l.saldoIni||0)+'</div>'+
@@ -842,7 +917,7 @@ function vAjustes(){
    '<button class="btn dng" id="aBorrar">Borrar todos los datos de este libro</button><button class="btn sec" id="aSalir">Cerrar sesión</button></div>'+
    '<p class="mut" style="font-size:13px;margin:12px 0 0">'+ALL.movs.length+' movimientos · '+ALL.deudas.length+' deudas · '+(ALL.movs.concat(ALL.deudas).reduce(function(t,o){return t+(o.imgs?o.imgs.length:0)},0))+' fotos en la nube</p>'+
    '<h3 style="margin:18px 0 10px">Cambiar contraseña</h3><div style="display:grid;gap:10px"><div><label>Contraseña actual</label><input type="password" id="pA0" autocomplete="current-password"></div><div><label>Nueva contraseña (mín. 6)</label><input type="password" id="pN0" autocomplete="new-password"></div><div class="err" id="pE0"></div><button class="btn" id="pG0">Cambiar contraseña</button></div></div></div>';
-  wireMoney($('v-ajustes'));
+  wireMoney($('v-ajustes'));if($('aRenov'))$('aRenov').onclick=verPlanes;
   var lineas=function(id){var s={},a=[];$(id).value.split(/\n|,/).forEach(function(x){x=x.trim();if(x&&!s[x]){s[x]=1;a.push(x)}});return a};
   $('aGuardar').onclick=function(){l.nombre=$('aNom').value.trim();l.tipo=$('aTipo').value;l.saldoIni=money('aIni')||0;l.moneda=$('aMon').value.trim()||'$';l.dec=+$('aDec').value;
     l.catI=lineas('aCI');l.catG=lineas('aCG');l.metodos=lineas('aMet');ALL.glob={imgMax:+$('aImgMax').value,imgQ:+$('aImgQ').value};guardar();render();toast('Ajustes guardados')};
