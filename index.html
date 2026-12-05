@@ -288,8 +288,8 @@ var ADMIN_UID='RzmhYB8ndpbslZ982ufSluTlxNG3';
 var COL='cuentas_usuarios';
 // ====== SUSCRIPCIONES (cambia aquí precios y datos de pago) ======
 var PAGO={banco:'Bancolombia',tipo:'Cuenta de ahorros',numero:'91257950501',titular:'Samir Berrio',whatsapp:'3003840905'};
-var PLANES=[{id:'mensual',nombre:'Mensual',precio:10,per:'mes',meses:1,nota:'Pago mes a mes'},
-            {id:'anual',nombre:'Anual',precio:99,per:'año',meses:12,nota:'Ahorras 21 USD al año',top:'MEJOR PRECIO'}];
+var PLANES=[{id:'mensual',nombre:'Mensual',precio:7,per:'mes',meses:1,nota:'Pago mes a mes'},
+            {id:'anual',nombre:'Anual',precio:49,per:'año',meses:12,nota:'Ahorras 35 USD al año',top:'MEJOR PRECIO'}];
 var SUS=null,PRUEBA_DIAS=7;
 document.querySelectorAll('.anio').forEach(function(e){e.textContent=new Date().getFullYear()});
 var fbApp=initializeApp(FB,'mis-cuentas'),auth=getAuth(fbApp),db=getFirestore(fbApp);
@@ -499,7 +499,7 @@ function vUsuarios(){
         '<td>'+(x.plan?esc(x.plan==='libre'?'Sin vencimiento':x.plan==='prueba'?'Prueba gratis':x.plan.charAt(0).toUpperCase()+x.plan.slice(1)):'-')+'</td>'+
         '<td class="'+(dl!=null&&dl<0?'dn':dl!=null&&dl<=5?'int':'')+'">'+(x.vence?fFecha(x.vence)+'<br><span class="mut" style="font-size:11px">'+(dl<0?'hace '+(-dl)+' días':dl===0?'hoy':'en '+dl+' días')+'</span>':'-')+'</td>'+
         '<td>'+(x.t?new Date(x.t).toLocaleDateString():'-')+'</td>'+
-        '<td><select class="usel" data-pl="'+x.id+'"><option value="mensual">+1 mes (10 USD)</option><option value="anual">+1 año (99 USD)</option><option value="libre">Sin vencimiento</option></select> <button class="btn sm" data-act="'+x.id+'">Activar</button></td>'+
+        '<td><select class="usel" data-pl="'+x.id+'"><option value="mensual">+1 mes ('+PLANES[0].precio+' USD)</option><option value="anual">+1 año ('+PLANES[1].precio+' USD)</option><option value="libre">Sin vencimiento</option></select> <button class="btn sm" data-act="'+x.id+'">Activar</button></td>'+
         '<td>'+(x.estado!=='bloqueado'?'<button class="btn dng sm" data-blq="'+x.id+'">Bloquear</button>':'')+'</td></tr>'});
     $('uL').innerHTML=h+'</tbody></table></div>';
     var por={};a.forEach(function(x){por[x.id]=x});
