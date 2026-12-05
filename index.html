@@ -128,6 +128,9 @@ tr.tot td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .tag{display:inline-block;padding:2px 8px;border-radius:7px;font-size:10.5px;font-weight:700;letter-spacing:.06em;border:1px solid}
 .tag.ing,.tag.pagada{background:rgba(34,227,160,.1);color:#34f5b5;border-color:rgba(34,227,160,.35)}
 .tag.gas,.tag.vencida{background:rgba(255,77,109,.1);color:#ff8fa3;border-color:rgba(255,77,109,.35)}
+.tag.prueba{background:rgba(139,92,246,.14);color:#c4b5fd;border-color:rgba(139,92,246,.45)}
+.prueba-ban{text-align:center;border-radius:12px;padding:10px 12px;background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(34,211,238,.14));border:1px solid rgba(139,92,246,.5);font-weight:700;color:#e9e3ff}
+.prueba-ban small{display:block;font-weight:500;color:var(--mut);margin-top:2px}
 .tag.pendiente{background:rgba(251,191,36,.1);color:#fcd34d;border-color:rgba(251,191,36,.35)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .filters>*{width:auto;flex:1;min-width:130px}
@@ -208,7 +211,7 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
     <div><label>Contraseña</label><input id="lPass" type="password" placeholder="Tu contraseña" autocomplete="current-password"></div>
     <div id="lNewBox" class="hide" style="display:grid;gap:12px">
       <div><label>Repite la contraseña</label><input id="lPass2" type="password" placeholder="Repite la contraseña" autocomplete="new-password"></div>
-      <p class="mut" style="margin:0;font-size:12px">Al crear tu cuenta quedará <b>pendiente</b> hasta que confirmemos el pago de tu suscripción.</p>
+      <p class="mut" style="margin:0;font-size:12px">Al crear tu cuenta tienes <b>7 días de prueba gratis</b>. Luego eliges un plan para seguir.</p>
     </div>
     <div class="err" id="lErr"></div>
     <button class="btn" id="lBtn">Entrar</button>
@@ -287,7 +290,7 @@ var COL='cuentas_usuarios';
 var PAGO={banco:'Bancolombia',tipo:'Cuenta de ahorros',numero:'91257950501',titular:'Samir Berrio',whatsapp:'3003840905'};
 var PLANES=[{id:'mensual',nombre:'Mensual',precio:10,per:'mes',meses:1,nota:'Pago mes a mes'},
             {id:'anual',nombre:'Anual',precio:99,per:'año',meses:12,nota:'Ahorras 21 USD al año',top:'MEJOR PRECIO'}];
-var SUS=null;
+var SUS=null,PRUEBA_DIAS=7;
 document.querySelectorAll('.anio').forEach(function(e){e.textContent=new Date().getFullYear()});
 var fbApp=initializeApp(FB,'mis-cuentas'),auth=getAuth(fbApp),db=getFirestore(fbApp);
 var $=function(id){return document.getElementById(id)};
@@ -399,7 +402,8 @@ function masMeses(f,n){var p=f.split('-'),d=new Date(+p[0],p[1]-1+n,+p[2]);if(d.
 function planesHTML(titulo,usuario){
   var wa=String(PAGO.whatsapp||'').replace(/\D/g,'');if(wa.length===10)wa='57'+wa;
   var msg='Hola, te envío el comprobante de pago de mi suscripción a Mis Cuentas.'+(usuario?' Mi usuario es: '+usuario:'');
-  return (titulo?'<h2>Planes de <span class="grad">suscripción</span></h2><p class="mut" style="margin:-6px 0 0;text-align:center;font-size:13px">Ingresos, gastos y deudas en la nube, desde cualquier dispositivo.</p>':'')+
+  return (titulo?'<h2>Planes de <span class="grad">suscripción</span></h2><p class="mut" style="margin:-6px 0 0;text-align:center;font-size:13px">Ingresos, gastos y deudas en la nube, desde cualquier dispositivo.</p>'+
+     '<div class="prueba-ban">🎁 Prueba gratis por '+PRUEBA_DIAS+' días<small>Crea tu cuenta y úsala completa, sin pagar nada.</small></div>':'')+
    '<div class="pgrid">'+PLANES.map(function(p){return '<div class="plan'+(p.top?' top':'')+'">'+(p.top?'<span class="badge">'+p.top+'</span>':'')+
      '<div class="pn">'+p.nombre+'</div><div class="pp">'+p.precio+' <small>USD / '+p.per+'</small></div><div class="pe">'+p.nota+'</div></div>'}).join('')+'</div>'+
    '<div class="pago"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Paga por transferencia a</div>'+
@@ -407,13 +411,17 @@ function planesHTML(titulo,usuario){
      '<div class="num"><b>'+esc(PAGO.numero)+'</b><button type="button" class="btn sec sm" data-copy="'+esc(PAGO.numero)+'">📋 Copiar</button></div>'+
      (PAGO.titular?'<div class="mut" style="font-size:13px">Titular: <b style="color:var(--tx)">'+esc(PAGO.titular)+'</b></div>':'')+
      '<div class="mut" style="font-size:12px;margin-top:4px">Puedes pagar el equivalente en pesos colombianos (COP) al cambio del día.</div></div>'+
-   '<ol class="pasos"><li><b>Crea tu cuenta</b> en esta página (pestaña "Crear cuenta").</li><li><b>Transfiere</b> el valor del plan que elijas.</li><li><b>Envía el comprobante</b> al administrador con tu nombre de usuario. Activamos tu cuenta y listo.</li></ol>'+
+   '<ol class="pasos"><li><b>Crea tu cuenta</b> y úsala gratis '+PRUEBA_DIAS+' días.</li><li><b>Transfiere</b> el valor del plan que elijas.</li><li><b>Envía el comprobante</b> al administrador con tu nombre de usuario. Activamos tu cuenta y listo.</li></ol>'+
    (wa.length>=11?'<a class="btn ing" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Enviar comprobante por WhatsApp</a>':'')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy');
   var ok=function(){var o=b.textContent;b.textContent='✔ Copiado';setTimeout(function(){b.textContent=o},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(function(){prompt('Copia el número:',t)});else prompt('Copia el número:',t)});
 $('lPlanes').innerHTML=planesHTML(true);
 function verPlanes(){abrirM('<div class="planes">'+planesHTML(true,user)+'<button class="btn sec" id="vpC">Cerrar</button></div>');$('vpC').onclick=cerrarM}
+
+function crearFicha(id,nom){var v=masDias(hoyStr(),PRUEBA_DIAS),p=v.split('-');
+  var fp={nombre:nom,estado:'activo',plan:'prueba',vence:v,venceTs:new Date(+p[0],p[1]-1,+p[2],23,59,59),creado:serverTimestamp()};
+  return setDoc(doc(db,COL,id),fp).then(function(){return fp}).catch(function(){var fq={nombre:nom,estado:'pendiente',creado:serverTimestamp()};return setDoc(doc(db,COL,id),fq).then(function(){return fq})})}
 
 // ====== cuentas de usuario (Firebase Auth) ======
 var modo='in';
@@ -443,7 +451,7 @@ function login(){
   if(p!==$('lPass2').value){E.textContent='Las contraseñas no coinciden';return}
   registrando=true;
   createUserWithEmailAndPassword(auth,em,p).then(function(c){
-    return setDoc(doc(db,COL,c.user.uid),{nombre:n,estado:'pendiente',creado:serverTimestamp()}).then(function(){registrando=false;iniciar(c.user)})
+    return crearFicha(c.user.uid,n).then(function(f){registrando=false;if(f.plan==='prueba')toast('¡Bienvenido! Tienes '+PRUEBA_DIAS+' días gratis');iniciar(c.user)})
   }).catch(function(e){registrando=false;E.textContent=msgErr(e);if(auth.currentUser&&!uid)signOut(auth)});
 }
 onAuthStateChanged(auth,function(u){if(registrando)return;if(!u){uid=null;pantalla('login');return}iniciar(u)});
@@ -451,23 +459,25 @@ function iniciar(u){
   uid=u.uid;esAdmin=(uid===ADMIN_UID);
   if(esAdmin){user='Administrador';return cargarNube().then(entrar).catch(falla)}
   return getDoc(rU()).then(function(d){
-    if(!d.exists()){var nom=(u.email||'usuario').split('@')[0];return setDoc(rU(),{nombre:nom,estado:'pendiente',creado:serverTimestamp()}).then(function(){return {nombre:nom,estado:'pendiente'}})}
+    if(!d.exists()){var nom=(u.email||'usuario').split('@')[0];return crearFicha(uid,nom)}
     return d.data()}).then(function(x){
     user=x.nombre;SUS=x;
     if(x.estado==='activo'){if(x.vence&&x.vence<hoyStr())return espera('vencido');return cargarNube().then(entrar)}
     espera(x.estado)}).catch(falla)}
 function falla(e){pantalla('login');$('lErr').textContent=msgErr(e)}
 function espera(est){pantalla('espera');
-  $('esT').textContent=est==='bloqueado'?'Acceso bloqueado':est==='vencido'?'Tu suscripción venció':'Activa tu suscripción';
+  var pr=SUS&&SUS.plan==='prueba';
+  $('esT').textContent=est==='bloqueado'?'Acceso bloqueado':est==='vencido'?(pr?'Tu prueba gratis terminó':'Tu suscripción venció'):'Activa tu suscripción';
   $('esM').textContent=est==='bloqueado'?'El administrador desactivó tu acceso. Comunícate con él.':
-    est==='vencido'?'Hola '+user+'. Tu suscripción venció el '+fFecha(SUS&&SUS.vence)+'. Tus datos siguen guardados: renueva para volver a entrar.':
+    est==='vencido'?(pr?'Hola '+user+'. Tu semana de prueba terminó el '+fFecha(SUS.vence)+'. Tus datos siguen guardados: elige un plan para seguir usando Mis Cuentas.':'Hola '+user+'. Tu suscripción venció el '+fFecha(SUS&&SUS.vence)+'. Tus datos siguen guardados: renueva para volver a entrar.'):
     'Hola '+user+'. Tu cuenta se creó bien. Elige tu plan y paga; cuando confirmemos el pago se activa tu cuenta. Luego toca "Revisar de nuevo".';
   $('esP').innerHTML=est==='bloqueado'?'':planesHTML(false,user)}
 $('esR').onclick=function(){if(auth.currentUser)iniciar(auth.currentUser)};
 $('esS').onclick=function(){salir()};
-function entrar(){$('hola').textContent='· '+user+(!esAdmin&&SUS&&SUS.vence?' · plan '+(SUS.plan||'')+' hasta '+fFecha(SUS.vence):'');
+function entrar(){var pr=!esAdmin&&SUS&&SUS.plan==='prueba';$('hola').textContent='· '+user+(!esAdmin&&SUS&&SUS.vence?(pr?' · prueba gratis hasta ':' · plan '+(SUS.plan||'')+' hasta ')+fFecha(SUS.vence):'');
   var av=$('avisoSus'),dl=(!esAdmin&&SUS&&SUS.vence)?difDias(SUS.vence):null;
-  if(dl!=null&&dl<=5){av.innerHTML='<span>⏳ Tu suscripción vence '+(dl===0?'hoy':'en '+dl+' día'+(dl===1?'':'s'))+' ('+fFecha(SUS.vence)+'). Renueva para no perder el acceso.</span><button class="btn sm" id="avR">Cómo renovar</button>';av.classList.remove('hide');$('avR').onclick=verPlanes}else av.classList.add('hide');$('tUsu').classList.toggle('hide',!esAdmin);pantalla('app');tab='resumen';render();if(esAdmin)contarPend()}
+  if(dl!=null&&pr){av.innerHTML='<span>🎁 Estás en tu prueba gratis: '+(dl===0?'termina hoy':'te quedan '+dl+' día'+(dl===1?'':'s'))+' (hasta el '+fFecha(SUS.vence)+'). Elige un plan para no perder el acceso.</span><button class="btn sm" id="avR">Ver planes</button>';av.classList.remove('hide');$('avR').onclick=verPlanes}
+  else if(dl!=null&&dl<=5){av.innerHTML='<span>⏳ Tu suscripción vence '+(dl===0?'hoy':'en '+dl+' día'+(dl===1?'':'s'))+' ('+fFecha(SUS.vence)+'). Renueva para no perder el acceso.</span><button class="btn sm" id="avR">Cómo renovar</button>';av.classList.remove('hide');$('avR').onclick=verPlanes}else av.classList.add('hide');$('tUsu').classList.toggle('hide',!esAdmin);pantalla('app');tab='resumen';render();if(esAdmin)contarPend()}
 function salir(){signOut(auth).then(function(){location.reload()})}
 
 // ====== administrador: usuarios ======
@@ -477,16 +487,16 @@ function vUsuarios(){
    '<p class="mut" style="margin:0 0 10px;font-size:13px">Cuando un cliente te pague, elige el plan y toca <b>Activar</b>. Si ya estaba activo, el tiempo se suma a su fecha actual. Al vencer, su acceso se bloquea solo.</p><div id="uL" class="mut">Cargando…</div></div>';
   $('uR').onclick=vUsuarios;
   getDocs(collection(db,COL)).then(function(q){
-    var hoy=hoyStr(),a=[];q.forEach(function(d){var x=d.data();if(d.id===ADMIN_UID)return;var est=x.estado==='activo'&&x.vence&&x.vence<hoy?'vencido':x.estado;
+    var hoy=hoyStr(),a=[];q.forEach(function(d){var x=d.data();if(d.id===ADMIN_UID)return;var est=x.estado==='activo'&&x.vence&&x.vence<hoy?'vencido':x.estado==='activo'&&x.plan==='prueba'?'prueba':x.estado;
       a.push({id:d.id,nombre:x.nombre,estado:est,plan:x.plan||'',vence:x.vence||'',t:x.creado&&x.creado.toMillis?x.creado.toMillis():0})});
-    var ord={pendiente:0,vencido:1,activo:2,bloqueado:3};a.sort(function(x,y){return ((ord[x.estado]||0)-(ord[y.estado]||0))||(y.t-x.t)});
+    var ord={pendiente:0,vencido:1,prueba:2,activo:3,bloqueado:4};a.sort(function(x,y){return ((ord[x.estado]||0)-(ord[y.estado]||0))||(y.t-x.t)});
     if(!a.length){$('uL').textContent='Todavía no se ha registrado nadie.';return}
-    var act=a.filter(function(x){return x.estado==='activo'}).length,pen=a.filter(function(x){return x.estado==='pendiente'}).length,ven=a.filter(function(x){return x.estado==='vencido'}).length;
-    var h='<div class="stats">'+st('Activos',String(act),'up','con acceso')+st('Pendientes',String(pen),pen?'int':'','esperando pago')+st('Vencidos',String(ven),ven?'dn':'','deben renovar')+'</div>'+
+    var act=a.filter(function(x){return x.estado==='activo'}).length,pen=a.filter(function(x){return x.estado==='pendiente'}).length,ven=a.filter(function(x){return x.estado==='vencido'}).length,pru=a.filter(function(x){return x.estado==='prueba'}).length;
+    var h='<div class="stats">'+st('Activos',String(act),'up','pagando')+st('En prueba',String(pru),'','semana gratis')+st('Pendientes',String(pen),pen?'int':'','esperando pago')+st('Vencidos',String(ven),ven?'dn':'','deben renovar')+'</div>'+
       '<div class="tw"><table><thead><tr><th>Usuario</th><th>Estado</th><th>Plan</th><th>Vence</th><th>Registro</th><th>Activar / renovar</th><th></th></tr></thead><tbody>';
     a.forEach(function(x){var dl=x.vence?difDias(x.vence):null;
       h+='<tr><td><b>'+esc(x.nombre)+'</b></td><td><span class="tag '+(x.estado==='pendiente'?'pendiente':x.estado)+'">'+esc(String(x.estado).toUpperCase())+'</span></td>'+
-        '<td>'+(x.plan?esc(x.plan==='libre'?'Sin vencimiento':x.plan.charAt(0).toUpperCase()+x.plan.slice(1)):'-')+'</td>'+
+        '<td>'+(x.plan?esc(x.plan==='libre'?'Sin vencimiento':x.plan==='prueba'?'Prueba gratis':x.plan.charAt(0).toUpperCase()+x.plan.slice(1)):'-')+'</td>'+
         '<td class="'+(dl!=null&&dl<0?'dn':dl!=null&&dl<=5?'int':'')+'">'+(x.vence?fFecha(x.vence)+'<br><span class="mut" style="font-size:11px">'+(dl<0?'hace '+(-dl)+' días':dl===0?'hoy':'en '+dl+' días')+'</span>':'-')+'</td>'+
         '<td>'+(x.t?new Date(x.t).toLocaleDateString():'-')+'</td>'+
         '<td><select class="usel" data-pl="'+x.id+'"><option value="mensual">+1 mes (10 USD)</option><option value="anual">+1 año (99 USD)</option><option value="libre">Sin vencimiento</option></select> <button class="btn sm" data-act="'+x.id+'">Activar</button></td>'+
@@ -897,7 +907,7 @@ function vGlobal(){
 function vAjustes(){
   var l=V.l,g=ALL.glob||{};
   $('v-ajustes').innerHTML=(!esAdmin&&SUS?'<div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3>Mi suscripción</h3><span class="mut">'+
-     (SUS.vence?'Plan '+esc(SUS.plan||'')+' · activa hasta el <b style="color:var(--tx)">'+fFecha(SUS.vence)+'</b> ('+(difDias(SUS.vence)===0?'vence hoy':'quedan '+difDias(SUS.vence)+' días')+')':'Activa, sin fecha de vencimiento')+
+     (SUS.vence?(SUS.plan==='prueba'?'Prueba gratis':'Plan '+esc(SUS.plan||''))+' · activa hasta el <b style="color:var(--tx)">'+fFecha(SUS.vence)+'</b> ('+(difDias(SUS.vence)===0?'vence hoy':'quedan '+difDias(SUS.vence)+' días')+')':'Activa, sin fecha de vencimiento')+
      '</span></div>'+(SUS.vence?'<button class="btn sm" id="aRenov">Cómo renovar</button>':'')+'</div>':'')+'<div class="grid2"><div class="card"><h3 style="margin-bottom:10px">Este libro</h3><div class="form">'+
    '<div><label>Nombre del libro</label><input id="aNom" maxlength="40" value="'+esc(l.nombre)+'"></div>'+
    '<div><label>Tipo</label><select id="aTipo">'+Object.keys(CT).map(function(k){return '<option value="'+k+'"'+(l.tipo===k?' selected':'')+'>'+CT[k]+'</option>'}).join('')+'</select></div>'+
