@@ -74,6 +74,8 @@ textarea{min-height:70px;resize:vertical}
 .plan .pp{font-family:var(--fd);font-size:34px;font-weight:700;margin:4px 0 0;line-height:1.1}
 .plan .pp small{font-size:14px;color:var(--mut);font-weight:500}
 .plan .pe{font-size:12px;color:var(--mut);margin-top:4px}
+.wbox{border-radius:14px;padding:14px;margin-bottom:10px;background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(139,92,246,.05));border:1px solid rgba(34,211,238,.45)}.ppw{background:linear-gradient(180deg,rgba(255,196,57,.08),rgba(255,255,255,.02));border-color:rgba(255,196,57,.4)}.ppBtns{margin-top:10px;background:#f3f4f6;border-radius:12px;padding:10px 10px 2px}
+.wprecio{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 2px}.wprecio b{font-size:22px}.wprecio span{color:var(--mut);font-size:13px}
 .pago{border-radius:14px;padding:14px;background:rgba(0,0,0,.25);border:1px dashed rgba(34,211,238,.4)}
 .pago .num{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;flex-wrap:wrap}
 .pago .num b{font-family:var(--fd);font-size:22px;letter-spacing:.06em;color:#67e8f9;text-shadow:0 0 18px rgba(34,211,238,.45)}
@@ -185,6 +187,76 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
 .box2{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:12px}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.presu .pb{margin:10px 0 4px}.pbh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:13.5px}.pbh>span{white-space:nowrap;margin-left:auto}
+.pbar{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:6px 0 4px;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.pbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ee,#3b82f6);box-shadow:0 0 12px rgba(34,211,238,.55)}
+.pbar i.am{background:linear-gradient(90deg,#fbbf24,#f59e0b);box-shadow:0 0 12px rgba(251,191,36,.55)}
+.pbar i.rj{background:linear-gradient(90deg,#ff6b85,#e11d48);box-shadow:0 0 12px rgba(255,77,109,.6)}
+.pbf{display:flex;justify-content:space-between;font-size:12px}
+.ptot{padding:4px 12px 8px;margin:6px 0 10px;border-radius:12px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.25)}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 22px}
+.paviso{border-radius:10px;padding:8px 12px;margin-bottom:6px;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.35);color:#ff8fa3;font-weight:600;font-size:13px}
+.pedit{display:grid;gap:8px;max-height:56vh;overflow-y:auto;padding-right:4px}
+.pfila{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center}.pfila small{display:block;font-size:11.5px}
+/* ===== Celular: menú lateral + estilo fintech de cristal (en computador no cambia nada) ===== */
+.tab .ti,.tab .ts,#tUsuN{display:none}
+@media(max-width:760px){
+  :root{--rail:76px}
+  #app.wrap{padding:12px 10px 6px calc(var(--rail) + 10px)}
+  header{margin-bottom:10px}header h1{font-size:17px}
+  #tabs{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:30;flex-direction:column;flex-wrap:nowrap;gap:4px;overflow-y:auto;border-radius:0;padding:12px 6px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(18,26,44,.82),rgba(8,12,22,.9));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+    border:0;border-right:1px solid rgba(148,190,255,.16);box-shadow:inset -1px 0 0 rgba(255,255,255,.03),16px 0 50px -36px rgba(34,211,238,.45)}
+  #tabs::-webkit-scrollbar{width:0}
+  #tabs .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;text-align:center;font-size:10.5px;line-height:1.15;border-radius:12px;position:relative;flex:none}
+  #tabs .tab.hide{display:none}
+  #tabs .tab .tl,#tabs .tab .tn{display:none}#tabs .tab .ts{display:inline}
+  #tabs .tab.on{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.14));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(34,211,238,.35)}
+  #tabs .tab.on::before{content:"";position:absolute;left:-6px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#67e8f9,#8b5cf6);box-shadow:0 0 12px #22d3ee}
+  #tSalir{margin-top:auto}
+  .tab .ti{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;overflow:hidden;
+    background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 55%,rgba(34,211,238,.06));border:1px solid rgba(255,255,255,.13);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -8px rgba(0,0,0,.8)}
+  .tab .ti::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 42%);pointer-events:none}
+  .tab .ti svg{width:19px;height:19px;fill:none;stroke:#9fb4d6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+  .tab.on .ti{background:linear-gradient(145deg,#67e8f9,#3b82f6 55%,#8b5cf6);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px -8px rgba(34,211,238,.9)}
+  .tab.on .ti svg{stroke:#04111f;stroke-width:2.1}
+  #tSalir .ti svg{stroke:#ff8fa3}
+  #tUsuN{display:block;position:absolute;top:1px;right:1px;z-index:2;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#fbbf24;color:#1a1300;font:800 10px/15px var(--ff);font-style:normal;text-align:center}
+  #tUsuN:empty{display:none}
+  /* vidrio */
+  .card,.stat{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 38%,rgba(10,16,30,.6));border-color:rgba(160,200,255,.17);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 22px 50px -28px rgba(0,0,0,.9)}
+  .card{position:relative;padding:14px 12px}
+  .card::after,.stat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 32%)}
+  .stats{grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:11px 12px}
+  .stat b{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,4.6vw,21px)}
+  .stat small{font-size:11px}.stat small:first-child{font-size:9.5px;letter-spacing:.05em}
+  /* tarjeta principal de cristal (Resumen) */
+  #v-resumen .stats .stat:first-child,#v-global .stats .stat:first-child{grid-column:1/-1;min-height:122px;padding:16px;border-color:rgba(103,232,249,.38);
+    background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 28%,transparent 46%,rgba(255,255,255,.06) 62%,transparent 75%),radial-gradient(120% 140% at 0% 0%,rgba(34,211,238,.24),transparent 55%),linear-gradient(135deg,rgba(59,130,246,.24),rgba(139,92,246,.2) 60%,rgba(10,16,30,.6));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 26px 60px -28px rgba(34,211,238,.6)}
+  #v-resumen .stats .stat:first-child b,#v-global .stats .stat:first-child b{font-size:clamp(26px,8vw,34px);text-shadow:0 0 26px rgba(34,227,160,.35)}
+  #v-resumen .stats .stat:first-child::before,#v-global .stats .stat:first-child::before{right:45%;background:linear-gradient(90deg,rgba(255,255,255,.75),transparent)}
+  /* tablas como tarjetas */
+  .tw{overflow:visible}
+  .tw table thead{display:none}
+  .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+  .tw table tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;border:1px solid var(--line);border-radius:14px;margin:0 0 9px;padding:10px 12px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.01))}
+  .tw table tr.tot{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.3)}
+  .tw table td{display:block;width:auto;border:0;padding:0;white-space:normal;text-align:left!important;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+  .tw table td::before{content:attr(data-l);display:block;color:var(--mut);font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:1px}
+  .tw table td[data-l=""]::before{display:none}
+  .tw table td:empty{display:none}
+  .tw table td:last-child:not(:first-child):has(button){grid-column:1/-1}
+  .stats .stat:last-child:nth-child(odd){grid-column:1/-1}
+  #v-resumen .stats .stat:last-child{grid-column:1/-1}
+  .pfila{grid-template-columns:1fr 120px}
+  .card .stats .stat b{font-size:clamp(14px,4.2vw,18px)}
+  .filters>*{min-width:0;flex:1 1 45%}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
@@ -238,16 +310,16 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
   <header>
     <h1 class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lgH)"/><path d="M9 27l7-7 5 4 10-11" fill="none" stroke="#03111a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2.7" fill="#03111a"/></svg><span>Mis <span class="grad">Cuentas</span> <span class="mut" style="font-size:13px;font-weight:500;font-family:var(--ff)" id="hola"></span></span></h1>
     <div class="tabs" id="tabs">
-      <div class="tab on" data-t="resumen">Resumen</div>
-      <div class="tab" data-t="nuevo">+ Movimiento</div>
-      <div class="tab" data-t="movs">Ingresos y gastos</div>
-      <div class="tab" data-t="deudas">Deudas</div>
-      <div class="tab" data-t="calendario">Calendario</div>
-      <div class="tab" data-t="reportes">Reportes</div>
-      <div class="tab" data-t="global">Todos los libros</div>
-      <div class="tab hide" data-t="usuarios" id="tUsu">Usuarios</div>
-      <div class="tab" data-t="ajustes">Ajustes</div>
-      <div class="tab" id="tSalir">Salir</div>
+      <div class="tab on" data-t="resumen"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></i><span>Resumen</span></div>
+      <div class="tab" data-t="nuevo"><i class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></i><span class="tl">+ Movimiento</span><span class="ts">Nuevo</span></div>
+      <div class="tab" data-t="movs"><i class="ti"><svg viewBox="0 0 24 24"><path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/></svg></i><span class="tl">Ingresos y gastos</span><span class="ts">Movimientos</span></div>
+      <div class="tab" data-t="deudas"><i class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19M6.5 15h4"/></svg></i><span>Deudas</span></div>
+      <div class="tab" data-t="calendario"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></i><span>Calendario</span></div>
+      <div class="tab" data-t="reportes"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Reportes</span></div>
+      <div class="tab" data-t="global"><i class="ti"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5M2 17.5l10 5 10-5" opacity=".7"/></svg></i><span class="tl">Todos los libros</span><span class="ts">Libros</span></div>
+      <div class="tab hide" data-t="usuarios" id="tUsu"><i class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><em id="tUsuN"></em></i><span class="tl">Usuarios</span><span class="ts">Usuarios</span><span class="tn" id="tUsuC"></span></div>
+      <div class="tab" data-t="ajustes"><i class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></i><span>Ajustes</span></div>
+      <div class="tab" id="tSalir"><i class="ti"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></i><span>Salir</span></div>
     </div>
   </header>
 
@@ -288,8 +360,10 @@ var ADMIN_UID='RzmhYB8ndpbslZ982ufSluTlxNG3';
 var COL='cuentas_usuarios';
 // ====== SUSCRIPCIONES (cambia aquí precios y datos de pago) ======
 var PAGO={banco:'Bancolombia',tipo:'Cuenta de ahorros',numero:'91257950501',titular:'Samir Berrio',whatsapp:'3003840905'};
-var PLANES=[{id:'mensual',nombre:'Mensual',precio:7,per:'mes',meses:1,nota:'Pago mes a mes'},
-            {id:'anual',nombre:'Anual',precio:49,per:'año',meses:12,nota:'Ahorras 35 USD al año',top:'MEJOR PRECIO'}];
+var PLANES=[{id:'anual',nombre:'Plan anual',precio:25,per:'año',meses:12,nota:'Un solo pago al año · todo incluido',top:'PLAN ÚNICO'}];
+// solo para activar a mano desde Usuarios (cortesías); no se muestra a los clientes
+var PLANES_ADMIN=PLANES.concat([{id:'mensual',nombre:'Mensual',meses:1}]);
+var SERVIDOR='https://iags-pagos.sanfel0586.workers.dev',PAGO_WOMPI=new URLSearchParams(location.search).get('pago')==='wompi';
 var SUS=null,PRUEBA_DIAS=7;
 document.querySelectorAll('.anio').forEach(function(e){e.textContent=new Date().getFullYear()});
 var fbApp=initializeApp(FB,'mis-cuentas'),auth=getAuth(fbApp),db=getFirestore(fbApp);
@@ -404,20 +478,74 @@ function planesHTML(titulo,usuario){
   var msg='Hola, te envío el comprobante de pago de mi suscripción a Mis Cuentas.'+(usuario?' Mi usuario es: '+usuario:'');
   return (titulo?'<h2>Planes de <span class="grad">suscripción</span></h2><p class="mut" style="margin:-6px 0 0;text-align:center;font-size:13px">Ingresos, gastos y deudas en la nube, desde cualquier dispositivo.</p>'+
      '<div class="prueba-ban">🎁 Prueba gratis por '+PRUEBA_DIAS+' días<small>Crea tu cuenta y úsala completa, sin pagar nada.</small></div>':'')+
-   '<div class="pgrid">'+PLANES.map(function(p){return '<div class="plan'+(p.top?' top':'')+'">'+(p.top?'<span class="badge">'+p.top+'</span>':'')+
+   '<div class="pgrid"'+(PLANES.length===1?' style="grid-template-columns:1fr"':'')+'>'+PLANES.map(function(p){return '<div class="plan'+(p.top?' top':'')+'">'+(p.top?'<span class="badge">'+p.top+'</span>':'')+
      '<div class="pn">'+p.nombre+'</div><div class="pp">'+p.precio+' <small>USD / '+p.per+'</small></div><div class="pe">'+p.nota+'</div></div>'}).join('')+'</div>'+
-   '<div class="pago"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Paga por transferencia a</div>'+
+   (usuario?'<div class="mcWompi"></div>':'')+
+   '<div class="pago"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">'+(usuario?'O paga por transferencia a':'Paga por transferencia a')+'</div>'+
      '<div style="font-weight:700;margin-top:4px">'+esc(PAGO.banco)+' · '+esc(PAGO.tipo)+'</div>'+
      '<div class="num"><b>'+esc(PAGO.numero)+'</b><button type="button" class="btn sec sm" data-copy="'+esc(PAGO.numero)+'">📋 Copiar</button></div>'+
      (PAGO.titular?'<div class="mut" style="font-size:13px">Titular: <b style="color:var(--tx)">'+esc(PAGO.titular)+'</b></div>':'')+
      '<div class="mut" style="font-size:12px;margin-top:4px">Puedes pagar el equivalente en pesos colombianos (COP) al cambio del día.</div></div>'+
-   '<ol class="pasos"><li><b>Crea tu cuenta</b> y úsala gratis '+PRUEBA_DIAS+' días.</li><li><b>Transfiere</b> el valor del plan que elijas.</li><li><b>Envía el comprobante</b> al administrador con tu nombre de usuario. Activamos tu cuenta y listo.</li></ol>'+
+   '<ol class="pasos"><li><b>Crea tu cuenta</b> y úsala gratis '+PRUEBA_DIAS+' días.</li><li><b>Paga en línea</b> con PSE, Nequi, tarjeta o PayPal desde tu cuenta: se activa sola al instante.</li><li>O <b>transfiere</b> y envía el comprobante al administrador con tu nombre de usuario.</li></ol>'+
    (wa.length>=11?'<a class="btn ing" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">💬 Enviar comprobante por WhatsApp</a>':'')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy');
   var ok=function(){var o=b.textContent;b.textContent='✔ Copiado';setTimeout(function(){b.textContent=o},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(function(){prompt('Copia el número:',t)});else prompt('Copia el número:',t)});
 $('lPlanes').innerHTML=planesHTML(true);
-function verPlanes(){abrirM('<div class="planes">'+planesHTML(true,user)+'<button class="btn sec" id="vpC">Cerrar</button></div>');$('vpC').onclick=cerrarM}
+
+// celular: cada celda lleva el nombre de su columna (las tablas se ven como tarjetas)
+function etiquetarTablas(){document.querySelectorAll('.tw table').forEach(function(t){
+  var th=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});if(!th.length)return;
+  t.querySelectorAll('tbody tr').forEach(function(tr){var k=0;[].forEach.call(tr.children,function(td){var sp=+td.getAttribute('colspan')||1;
+    if(!td.hasAttribute('data-l'))td.setAttribute('data-l',sp>1?'':(th[k]||''));k+=sp})})})}
+var _etq=0;new MutationObserver(function(){if(_etq)return;_etq=requestAnimationFrame(function(){_etq=0;etiquetarTablas()})}).observe(document.body,{childList:true,subtree:true});
+function verPlanes(){abrirM('<div class="planes">'+planesHTML(true,user)+'<button class="btn sec" id="vpC">Cerrar</button></div>');$('vpC').onclick=cerrarM;pintarWompiC()}
+// ====== Pago en pesos con Wompi (PSE, Nequi, tarjeta) · precio del día con la TRM oficial ======
+function pintarWompiC(){var cajas=document.querySelectorAll('.mcWompi');if(!cajas.length||!auth.currentUser||esAdmin)return;
+  cajas.forEach(function(box){if(!box.querySelector('.mcW'))box.innerHTML='<div class="mcW"></div><div class="mcP"></div>'});
+  pintarPayPalC();
+  fetch(SERVIDOR+'/wompi/precios').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.activo||!d.cuentas||!d.cuentas.canio)return;
+    var c=d.cuentas.canio,f=function(n){return Number(n).toLocaleString('es-CO')},en=window.I18N&&I18N.lang&&I18N.lang!=='es';
+    document.querySelectorAll('.mcWompi .mcW').forEach(function(box){
+      box.innerHTML='<div class="wbox"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Paga en línea en pesos colombianos</div>'+
+        '<div class="wprecio"><b>'+f(c.cop)+' COP</b><span>'+c.usd+' USD · 1 año</span></div>'+
+        '<div class="mut" style="font-size:11.5px">TRM de hoy: '+f(d.trm)+' ('+esc(d.fecha)+') · se activa sola al instante</div>'+
+        '<button type="button" class="btn ing mcPagar" style="width:100%;margin-top:10px">'+(en?'Pay '+f(c.cop)+' COP':'Pagar '+f(c.cop)+' COP')+'</button>'+
+        '<div class="mut" style="font-size:11.5px;margin-top:6px;text-align:center">PSE · Nequi · Bancolombia · tarjetas · vía Wompi</div></div>';
+      box.querySelector('.mcPagar').onclick=function(){var b=this,txt=b.textContent;b.disabled=true;b.textContent=en?'Opening Wompi…':'Abriendo Wompi…';
+        auth.currentUser.getIdToken().then(function(token){
+          return fetch(SERVIDOR+'/wompi/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({producto:'cuentas',plan:'canio',token:token,vuelta:location.origin+location.pathname+'?pago=wompi'})})
+        }).then(function(r){return r.json().then(function(x){if(!r.ok||!x.url)throw new Error(x.error||'No se pudo abrir Wompi');location.href=x.url})})
+        .catch(function(e){toast(e.message);b.disabled=false;b.textContent=txt})}})
+  }).catch(function(){})}
+// PayPal (dólares, tarjetas internacionales): se activa sola con el aviso de PayPal al servidor
+var PAYPAL_CLIENT='BAAmk6dSuJboyaeUmhSWrmyzdcIc8stgWh0SPDtMy4e62XypHPkdMhHQ0RycxNYbtCRJjgtY6LJ4gaWuVM',ppCarga=null;
+function cargarPayPal(){if(window.paypal&&window.paypal.Buttons)return Promise.resolve(window.paypal);if(ppCarga)return ppCarga;
+  ppCarga=new Promise(function(ok,mal){var sc=document.createElement('script');
+    sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT)+'&currency=USD&intent=capture&components=buttons&locale='+(window.I18N&&I18N.lang==='en'?'en_US':'es_XC');
+    sc.onload=function(){window.paypal?ok(window.paypal):mal(new Error('PayPal no cargó'))};sc.onerror=function(){ppCarga=null;mal(new Error('No se pudo cargar PayPal'))};document.head.appendChild(sc)});
+  return ppCarga}
+function pintarPayPalC(){var cajas=document.querySelectorAll('.mcWompi .mcP');if(!cajas.length)return;var P=PLANES[0];
+  cajas.forEach(function(c){c.innerHTML='<div class="wbox ppw"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Paga con PayPal o tarjeta internacional</div>'+
+    '<div class="wprecio"><b>'+P.precio+' USD</b><span>1 año · se activa sola al instante</span></div><div class="ppBtns"><div class="mut" style="font-size:12px">Cargando PayPal…</div></div></div>'});
+  cargarPayPal().then(function(pp){document.querySelectorAll('.mcWompi .ppBtns').forEach(function(caja){caja.innerHTML='';
+    pp.Buttons({style:{layout:'vertical',color:'gold',shape:'pill',label:'pay',height:42},
+      createOrder:function(d,actions){return actions.order.create({intent:'CAPTURE',
+        purchase_units:[{reference_id:'canio',custom_id:uid+'|canio',description:'Mis Cuentas · plan anual · '+(user||''),amount:{currency_code:'USD',value:String(P.precio)}}],
+        application_context:{brand_name:'Gold Trading Academy',shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW'}})},
+      onApprove:function(d,actions){return actions.order.capture().then(function(){caja.innerHTML='<div style="color:var(--ing,#34f5b5);font-weight:700">✓ Pago recibido. Activando tu cuenta…</div>';esperarWompiC(true)})},
+      onCancel:function(){toast('Pago cancelado')},
+      onError:function(e){console.error(e);toast('PayPal no pudo procesar el pago. Intenta de nuevo o con otra tarjeta.')}}).render(caja)})
+  }).catch(function(e){document.querySelectorAll('.mcWompi .ppBtns').forEach(function(c){c.innerHTML='<div class="mut" style="font-size:12px">'+esc(e.message)+'. Revisa tu conexión.</div>'})})}
+// al volver de Wompi: espera a que el servidor active la cuenta y entra solo
+function esperarWompiC(pp){history.replaceState(null,'',location.pathname);PAGO_WOMPI=false;
+  toast(pp?'Estamos confirmando tu pago con PayPal…':'Estamos confirmando tu pago con Wompi…');var n=0,desde=Date.now()-30*60e3;
+  var mira=function(){if(!uid)return;getDoc(rU()).then(function(d){var x=d.exists()?d.data():{},up=x.ultimo_pago,t=up&&up.fecha&&up.fecha.toMillis?up.fecha.toMillis():0;
+    if(t>desde&&x.estado==='activo'&&x.vence>=hoyStr()){toast('¡Pago recibido! Mis Cuentas activo hasta el '+fFecha(x.vence)+'.');iniciar(auth.currentUser);return}
+    if(++n<30)setTimeout(mira,4000);else toast('Tu pago está registrado. Si en unos minutos no se activa, escríbenos por WhatsApp con tu usuario.')}).catch(function(){if(++n<30)setTimeout(mira,4000)})};
+  mira()}
 
 function crearFicha(id,nom){var v=masDias(hoyStr(),PRUEBA_DIAS),p=v.split('-');
   var fp={nombre:nom,estado:'activo',plan:'prueba',vence:v,venceTs:new Date(+p[0],p[1]-1,+p[2],23,59,59),creado:serverTimestamp()};
@@ -454,7 +582,7 @@ function login(){
     return crearFicha(c.user.uid,n).then(function(f){registrando=false;if(f.plan==='prueba')toast('¡Bienvenido! Tienes '+PRUEBA_DIAS+' días gratis');iniciar(c.user)})
   }).catch(function(e){registrando=false;E.textContent=msgErr(e);if(auth.currentUser&&!uid)signOut(auth)});
 }
-onAuthStateChanged(auth,function(u){if(registrando)return;if(!u){uid=null;pantalla('login');return}iniciar(u)});
+onAuthStateChanged(auth,function(u){if(registrando)return;if(!u){uid=null;pantalla('login');return}iniciar(u);if(PAGO_WOMPI&&uid!==ADMIN_UID)esperarWompiC()});
 function iniciar(u){
   uid=u.uid;esAdmin=(uid===ADMIN_UID);
   if(esAdmin){user='Administrador';return cargarNube().then(entrar).catch(falla)}
@@ -471,7 +599,7 @@ function espera(est){pantalla('espera');
   $('esM').textContent=est==='bloqueado'?'El administrador desactivó tu acceso. Comunícate con él.':
     est==='vencido'?(pr?'Hola '+user+'. Tu semana de prueba terminó el '+fFecha(SUS.vence)+'. Tus datos siguen guardados: elige un plan para seguir usando Mis Cuentas.':'Hola '+user+'. Tu suscripción venció el '+fFecha(SUS&&SUS.vence)+'. Tus datos siguen guardados: renueva para volver a entrar.'):
     'Hola '+user+'. Tu cuenta se creó bien. Elige tu plan y paga; cuando confirmemos el pago se activa tu cuenta. Luego toca "Revisar de nuevo".';
-  $('esP').innerHTML=est==='bloqueado'?'':planesHTML(false,user)}
+  $('esP').innerHTML=est==='bloqueado'?'':planesHTML(false,user);pintarWompiC()}
 $('esR').onclick=function(){if(auth.currentUser)iniciar(auth.currentUser)};
 $('esS').onclick=function(){salir()};
 function entrar(){var pr=!esAdmin&&SUS&&SUS.plan==='prueba';$('hola').textContent='· '+user+(!esAdmin&&SUS&&SUS.vence?(pr?' · prueba gratis hasta ':' · plan '+(SUS.plan||'')+' hasta ')+fFecha(SUS.vence):'');
@@ -481,7 +609,7 @@ function entrar(){var pr=!esAdmin&&SUS&&SUS.plan==='prueba';$('hola').textConten
 function salir(){signOut(auth).then(function(){location.reload()})}
 
 // ====== administrador: usuarios ======
-function contarPend(){getDocs(collection(db,COL)).then(function(q){var n=0;q.forEach(function(d){if(d.data().estado==='pendiente')n++});$('tUsu').textContent='Usuarios'+(n?' ('+n+')':'')}).catch(function(){})}
+function contarPend(){getDocs(collection(db,COL)).then(function(q){var n=0;q.forEach(function(d){if(d.data().estado==='pendiente')n++});$('tUsuN').textContent=n?String(n):'';$('tUsuC').textContent=n?' ('+n+')':''}).catch(function(){})}
 function vUsuarios(){
   $('v-usuarios').innerHTML='<div class="card"><div class="calh"><h3>Usuarios y suscripciones</h3><button class="btn sec sm" id="uR">Actualizar</button></div>'+
    '<p class="mut" style="margin:0 0 10px;font-size:13px">Cuando un cliente te pague, elige el plan y toca <b>Activar</b>. Si ya estaba activo, el tiempo se suma a su fecha actual. Al vencer, su acceso se bloquea solo.</p><div id="uL" class="mut">Cargando…</div></div>';
@@ -499,12 +627,12 @@ function vUsuarios(){
         '<td>'+(x.plan?esc(x.plan==='libre'?'Sin vencimiento':x.plan==='prueba'?'Prueba gratis':x.plan.charAt(0).toUpperCase()+x.plan.slice(1)):'-')+'</td>'+
         '<td class="'+(dl!=null&&dl<0?'dn':dl!=null&&dl<=5?'int':'')+'">'+(x.vence?fFecha(x.vence)+'<br><span class="mut" style="font-size:11px">'+(dl<0?'hace '+(-dl)+' días':dl===0?'hoy':'en '+dl+' días')+'</span>':'-')+'</td>'+
         '<td>'+(x.t?new Date(x.t).toLocaleDateString():'-')+'</td>'+
-        '<td><select class="usel" data-pl="'+x.id+'"><option value="mensual">+1 mes ('+PLANES[0].precio+' USD)</option><option value="anual">+1 año ('+PLANES[1].precio+' USD)</option><option value="libre">Sin vencimiento</option></select> <button class="btn sm" data-act="'+x.id+'">Activar</button></td>'+
+        '<td><select class="usel" data-pl="'+x.id+'"><option value="anual">+1 año ('+PLANES[0].precio+' USD)</option><option value="mensual">+1 mes (cortesía)</option><option value="libre">Sin vencimiento</option></select> <button class="btn sm" data-act="'+x.id+'">Activar</button></td>'+
         '<td>'+(x.estado!=='bloqueado'?'<button class="btn dng sm" data-blq="'+x.id+'">Bloquear</button>':'')+'</td></tr>'});
     $('uL').innerHTML=h+'</tbody></table></div>';
     var por={};a.forEach(function(x){por[x.id]=x});
     $('uL').querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){
-      var id=b.getAttribute('data-act'),x=por[id],pl=$('uL').querySelector('[data-pl="'+id+'"]').value,plan=PLANES.filter(function(p){return p.id===pl})[0];
+      var id=b.getAttribute('data-act'),x=por[id],pl=$('uL').querySelector('[data-pl="'+id+'"]').value,plan=PLANES_ADMIN.filter(function(p){return p.id===pl})[0];
       var base=x.vence&&x.vence>=hoy?x.vence:hoy,vence=plan?masMeses(base,plan.meses):null;
       if(!confirm('¿Activar a "'+x.nombre+'" '+(plan?'con plan '+plan.nombre.toLowerCase()+' hasta el '+fFecha(vence):'sin fecha de vencimiento')+'?'))return;
       var p=vence?vence.split('-'):null;
@@ -546,7 +674,7 @@ function cerrarM(){$('modal').classList.add('hide');$('modalBody').innerHTML=''}
 $('modal').onclick=function(e){if(e.target===$('modal'))cerrarM()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').classList.contains('hide'))cerrarM()});
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-edm],[data-ab],[data-per],[data-go],[data-nm],[data-nd],[data-mv],[data-dd]');if(!t)return;
+  var t=e.target.closest('[data-edm],[data-ab],[data-per],[data-go],[data-nm],[data-nd],[data-mv],[data-dd],[data-presu]');if(!t)return;
   var g=function(a){return t.getAttribute(a)};
   if(t.hasAttribute('data-edm')){e.stopPropagation();cerrarM();editId=g('data-edm');tab='nuevo';render();window.scrollTo(0,0)}
   else if(t.hasAttribute('data-ab')){e.stopPropagation();detalleDeuda(g('data-ab'),true)}
@@ -555,9 +683,40 @@ document.addEventListener('click',function(e){
   else if(t.hasAttribute('data-nm')){cerrarM();editId=null;movTipo=g('data-nm');tab='nuevo';render();window.scrollTo(0,0)}
   else if(t.hasAttribute('data-nd')){formDeuda(null,g('data-nd'))}
   else if(t.hasAttribute('data-mv')){detalleMov(g('data-mv'))}
-  else if(t.hasAttribute('data-dd')){detalleDeuda(g('data-dd'))}});
+  else if(t.hasAttribute('data-dd')){detalleDeuda(g('data-dd'))}
+  else if(t.hasAttribute('data-presu')){editarPresu()}});
 
 // ====== RESUMEN ======
+
+// ====== Presupuesto por categoría (límite mensual de gasto, por libro) ======
+function presuDe(l){return (l||V.l).presu||{}}
+function gastoCat(movs,mes,cat){return movs.filter(function(m){return m.tipo!=='I'&&m.cat===cat&&m.fecha.slice(0,7)===mes}).reduce(function(a,m){return a+(+m.monto||0)},0)}
+function barraPresu(nom,g,lim){var pc=lim>0?g/lim*100:0,cl=pc>100?'rj':pc>=80?'am':'',rest=lim-g;
+  return '<div class="pb"><div class="pbh"><b>'+esc(nom)+'</b><span><b class="'+(pc>100?'dn':'')+'">'+fmt(g)+'</b> <span class="mut">de '+fmt(lim)+'</span></span></div>'+
+   '<div class="pbar"><i class="'+cl+'" style="width:'+Math.min(100,pc).toFixed(1)+'%"></i></div>'+
+   '<div class="pbf mut">'+(pc>100?'<span class="dn">Te pasaste por '+fmt(-rest)+'</span>':'Quedan '+fmt(rest))+'<span>'+Math.round(pc)+'%</span></div></div>'}
+function tarjetaPresu(Mm,mes){var P=presuDe(),cats=Object.keys(P).filter(function(c){return +P[c]>0});
+  var h='<div class="card presu" style="margin-bottom:16px"><div class="calh"><h3>Presupuesto de '+nomMes(mes)+'</h3><button class="btn sec sm" data-presu="1">'+(cats.length?'Editar':'+ Crear presupuesto')+'</button></div>';
+  if(!cats.length)return h+'<div class="empty" style="padding:14px">Ponle un límite mensual a tus gastos por categoría (mercado, transporte, comida…) y mira aquí cuánto llevas. Te avisamos cuando estés cerca del límite o te pases.</div></div>';
+  var tg=0,tl=0,filas=cats.map(function(c){var g=gastoCat(Mm,mes,c);tg+=g;tl+=+P[c];return {c:c,g:g,l:+P[c],pc:g/(+P[c])}}).sort(function(a,b){return b.pc-a.pc});
+  var pas=filas.filter(function(f){return f.pc>1}).length;
+  return h+'<div class="ptot">'+barraPresu('Total presupuestado',tg,tl)+'</div>'+
+   (pas?'<div class="paviso">⚠️ Te pasaste en '+pas+' categoría'+(pas===1?'':'s')+' este mes.</div>':'')+
+   '<div class="pgrid2">'+filas.map(function(f){return barraPresu(f.c,f.g,f.l)}).join('')+'</div></div>'}
+function editarPresu(){var l=V.l,P=presuDe(l),cats=l.catG.slice();Object.keys(P).forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});
+  var mes=hoyStr().slice(0,7),Mm=V.movs.filter(function(m){return m.fecha.slice(0,7)===mes});
+  abrirM('<h3 style="margin-bottom:4px">Presupuesto mensual por categoría</h3><p class="mut" style="margin:0 0 12px;font-size:13px">Escribe cuánto quieres gastar como máximo cada mes. Deja vacío lo que no quieras controlar.</p>'+
+   '<div class="pedit">'+cats.map(function(c,i){var g=gastoCat(Mm,mes,c);
+     return '<div class="pfila"><div><b>'+esc(c)+'</b><small class="mut">Este mes: '+fmt(g)+'</small></div>'+mIn('pr_'+i,P[c]>0?P[c]:'','Sin límite')+'</div>'}).join('')+'</div>'+
+   '<div class="acc" style="margin-top:14px"><button class="btn" id="prG">Guardar presupuesto</button><button class="btn sec" id="prC">Cancelar</button></div>');
+  $('prC').onclick=cerrarM;
+  $('prG').onclick=function(){var nuevo={};cats.forEach(function(c,i){var v=money('pr_'+i);if(v>0)nuevo[c]=v});
+    l.presu=nuevo;guardar();cerrarM();render();toast(Object.keys(nuevo).length?'Presupuesto guardado':'Presupuesto quitado')}}
+function avisoPresu(r){if(!r||r.tipo==='I'||!r.cat)return '';var lim=+presuDe()[r.cat];if(!(lim>0))return '';
+  var mes=r.fecha.slice(0,7),g=gastoCat(V.movs,mes,r.cat),pc=g/lim*100;
+  if(pc>100)return '⚠️ Te pasaste del presupuesto de '+r.cat+': llevas '+fmt(g)+' de '+fmt(lim)+'.';
+  if(pc>=80)return 'Gasto guardado · ya usaste el '+Math.round(pc)+'% del presupuesto de '+r.cat+'.';
+  return ''}
 function vResumen(){
   var l=V.l,hoy=hoyStr(),mes=hoy.slice(0,7),M=V.movs;
   var caja=(+l.saldoIni||0)+neto(M);
@@ -574,6 +733,7 @@ function vResumen(){
    st('Yo debo',fmt(pag),'dn',aP.length+' deuda'+(aP.length===1?'':'s')+' por pagar')+
    st('Patrimonio neto',fmt(caja+cob-pag),cls(caja+cob-pag),'disponible + me deben − debo')+
    st('Deudas vencidas',String(venc.length),venc.length?'dn':'up',venc.length?fmt(suma(venc,saldo))+' en total':'todo al día')+'</div>';
+  h+=tarjetaPresu(Mm,mes);
   var pr=act.filter(function(d){return d.vence&&d.vence<=masDias(hoy,30)}).sort(function(a,b){return a.vence<b.vence?-1:1}).slice(0,8);
   h+='<div class="grid2"><div class="card"><h3 style="margin-bottom:8px">Ingresos vs gastos · últimos 6 meses</h3>'+grafMeses(M,6)+'</div>'+
    '<div class="card"><h3 style="margin-bottom:8px">Próximos vencimientos</h3>'+(pr.length?pr.map(filaDeuda).join(''):'<div class="empty">No hay deudas por vencer en los próximos 30 días.</div>')+'</div></div>';
@@ -687,7 +847,7 @@ function guardarMov(m){
   subirImgs().then(function(){return nubeSet('movs',r)}).then(function(){
     var ix=ALL.movs.indexOf(m);if(m&&ix>=0)ALL.movs[ix]=r;else ALL.movs.push(r);refiltrar();
     var lista=movTipo==='I'?V.l.catI:V.l.catG;if(cat&&lista.indexOf(cat)<0){lista.push(cat);guardar()}
-    editId=null;pend=[];pendDel=[];tab='movs';render();toast(m?'Cambios guardados':(movTipo==='I'?'Ingreso guardado':'Gasto guardado'))
+    editId=null;pend=[];pendDel=[];tab='movs';render();toast(avisoPresu(r)||(m?'Cambios guardados':(movTipo==='I'?'Ingreso guardado':'Gasto guardado')))
   }).catch(function(e){$('fGuardar').disabled=false;E.textContent='No se pudo guardar: '+msgErr(e)})}
 function borrarMov(m,despues){
   if(!confirm('¿Eliminar este movimiento?'))return;
