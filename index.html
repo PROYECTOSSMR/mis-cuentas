@@ -522,10 +522,14 @@ function pintarWompiC(){var cajas=document.querySelectorAll('.mcWompi');if(!caja
   }).catch(function(){})}
 // PayPal (dólares, tarjetas internacionales): se activa sola con el aviso de PayPal al servidor
 var PAYPAL_CLIENT='BAAmk6dSuJboyaeUmhSWrmyzdcIc8stgWh0SPDtMy4e62XypHPkdMhHQ0RycxNYbtCRJjgtY6LJ4gaWuVM',ppCarga=null;
+function sdkPayPal(loc){return new Promise(function(ok,mal){var sc=document.createElement('script');
+    sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT)+'&currency=USD&intent=capture&components=buttons'+(loc?'&locale='+loc:'');
+    sc.onload=function(){window.paypal&&window.paypal.Buttons?ok(window.paypal):(sc.remove(),mal(new Error('PayPal no cargó')))};
+    sc.onerror=function(){sc.remove();mal(new Error('No se pudo cargar PayPal'))};document.head.appendChild(sc)})}
 function cargarPayPal(){if(window.paypal&&window.paypal.Buttons)return Promise.resolve(window.paypal);if(ppCarga)return ppCarga;
-  ppCarga=new Promise(function(ok,mal){var sc=document.createElement('script');
-    sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT)+'&currency=USD&intent=capture&components=buttons&locale='+(window.I18N&&I18N.lang==='en'?'en_US':'es_XC');
-    sc.onload=function(){window.paypal?ok(window.paypal):mal(new Error('PayPal no cargó'))};sc.onerror=function(){ppCarga=null;mal(new Error('No se pudo cargar PayPal'))};document.head.appendChild(sc)});
+  // botones en español; si PayPal rechaza ese idioma, prueba otro y al final el idioma por defecto
+  ppCarga=sdkPayPal(window.I18N&&I18N.lang==='en'?'en_US':'es_XC').catch(function(){return sdkPayPal('es_ES')}).catch(function(){return sdkPayPal('')})
+    .catch(function(e){ppCarga=null;throw e});
   return ppCarga}
 function pintarPayPalC(){var cajas=document.querySelectorAll('.mcWompi .mcP');if(!cajas.length)return;var P=PLANES[0];
   cajas.forEach(function(c){c.innerHTML='<div class="wbox ppw"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Paga con PayPal o tarjeta internacional</div>'+
@@ -538,7 +542,7 @@ function pintarPayPalC(){var cajas=document.querySelectorAll('.mcWompi .mcP');if
       onApprove:function(d,actions){return actions.order.capture().then(function(){caja.innerHTML='<div style="color:var(--ing,#34f5b5);font-weight:700">✓ Pago recibido. Activando tu cuenta…</div>';esperarWompiC(true)})},
       onCancel:function(){toast('Pago cancelado')},
       onError:function(e){console.error(e);toast('PayPal no pudo procesar el pago. Intenta de nuevo o con otra tarjeta.')}}).render(caja)})
-  }).catch(function(e){document.querySelectorAll('.mcWompi .ppBtns').forEach(function(c){c.innerHTML='<div class="mut" style="font-size:12px">'+esc(e.message)+'. Revisa tu conexión.</div>'})})}
+  }).catch(function(e){document.querySelectorAll('.mcWompi .ppBtns').forEach(function(c){c.innerHTML='<div class="mut" style="font-size:12px">'+esc(e.message)+'. Revisa tu conexión o desactiva el bloqueador de anuncios / VPN y recarga.</div>'})})}
 // al volver de Wompi: espera a que el servidor active la cuenta y entra solo
 function esperarWompiC(pp){history.replaceState(null,'',location.pathname);PAGO_WOMPI=false;
   toast(pp?'Estamos confirmando tu pago con PayPal…':'Estamos confirmando tu pago con Wompi…');var n=0,desde=Date.now()-30*60e3;
