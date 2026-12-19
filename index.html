@@ -199,9 +199,9 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
 .paviso{border-radius:10px;padding:8px 12px;margin-bottom:6px;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.35);color:#ff8fa3;font-weight:600;font-size:13px}
 .pedit{display:grid;gap:8px;max-height:56vh;overflow-y:auto;padding-right:4px}
 .pfila{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center}.pfila small{display:block;font-size:11.5px}
-/* ===== Celular: menú lateral + estilo fintech de cristal (en computador no cambia nada) ===== */
+/* ===== Menú lateral + estilo fintech de cristal (celular y computador) ===== */
 .tab .ti,.tab .ts,#tUsuN{display:none}
-@media(max-width:760px){
+@media all{
   :root{--rail:76px}
   #app.wrap{padding:12px 10px 6px calc(var(--rail) + 10px)}
   header{margin-bottom:10px}header h1{font-size:17px}
@@ -256,6 +256,41 @@ svg text{fill:var(--mut);font-size:12px;font-family:var(--ff)}
   .pfila{grid-template-columns:1fr 120px}
   .card .stats .stat b{font-size:clamp(14px,4.2vw,18px)}
   .filters>*{min-width:0;flex:1 1 45%}
+}
+/* ===== Computador: barra lateral ancha con nombre completo, tarjetas en cuadricula ===== */
+@media(min-width:761px){
+  :root{--rail:236px}
+  #app.wrap{max-width:none;margin:0;padding:24px 34px 8px calc(var(--rail) + 34px)}
+  #app.wrap>header,#app.wrap>.aviso,#app.wrap>.cbar,#app.wrap>section{max-width:1320px}
+  header{margin-bottom:16px}header h1{font-size:22px}
+  #tabs{padding:26px 14px calc(18px + env(safe-area-inset-bottom));gap:5px}
+  #tabs .tab{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;font-size:14px;text-align:left;line-height:1.2}
+  #tabs .tab .tl{display:inline}#tabs .tab .ts{display:none}
+  #tabs .tab .tn{display:inline;margin-left:auto;font-size:12px;color:#fbbf24}
+  #tabs .tab .tn:empty{display:none}
+  #tabs .tab.on::before{left:-14px}
+  #tabs .tab:hover:not(.on){background:rgba(255,255,255,.05)}
+  #tUsuN{display:none!important}
+  #pieApp{padding-left:var(--rail)}
+  .card{padding:18px 18px}
+  .stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .stat{padding:14px 16px}
+  .stat b{font-size:clamp(18px,1.8vw,25px)}
+  .stat small{font-size:12px}.stat small:first-child{font-size:10.5px;letter-spacing:.07em}
+  .stats .stat:last-child:nth-child(odd),#v-resumen .stats .stat:last-child{grid-column:auto}
+  #v-resumen .stats .stat:first-child,#v-global .stats .stat:first-child{grid-column:span 2;min-height:132px;padding:20px 22px}
+  #v-resumen .stats .stat:first-child b,#v-global .stats .stat:first-child b{font-size:clamp(30px,3vw,40px)}
+  .modal .stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .modal .stats .stat:first-child{grid-column:auto}
+  /* tablas: tarjetas en cuadricula */
+  .tw table tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+  .tw table tr{margin:0;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .tw table tr.row:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.4);box-shadow:0 14px 30px -18px rgba(34,211,238,.55);background:linear-gradient(160deg,rgba(34,211,238,.08),rgba(255,255,255,.01))}
+  .tw table tr.tot{grid-column:1/-1}
+  .tw table td{font-size:14px}
+  .card .stats .stat b{font-size:clamp(16px,1.5vw,21px)}
+  .filters>*{flex:1;min-width:140px}
+  .pfila{grid-template-columns:1fr 150px}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
